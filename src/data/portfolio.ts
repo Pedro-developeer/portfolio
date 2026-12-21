@@ -23,7 +23,7 @@ export const pt: PortfolioTranslations = {
     title: 'Dev',
     specialty: 'Mobile',
     description:
-      'Desenvolvedor mobile com experiência em Flutter e Dart desde 2022. Na Avanade, atuo em soluções para o Grupo XP com Design System white-label, Server-Driven UI e prevenção a fraudes, priorizando qualidade, performance e escalabilidade.',
+      'Desenvolvedor mobile com experiência em Flutter e Dart desde 2021. Na Avanade, atuo em soluções para o Grupo XP com Design System white-label, Server-Driven UI e prevenção a fraudes, priorizando qualidade, performance e escalabilidade.',
     button: 'Conecte-se no LinkedIn',
     secondaryButton: 'Explorar projetos',
     scrollLabel: 'Role para explorar',
@@ -79,7 +79,7 @@ export const pt: PortfolioTranslations = {
     eyebrow: 'Panorama',
     label: 'Em números',
     stats: [
-      { value: 'Desde 2022', label: 'experiência mobile', detail: 'Flutter, Dart, iOS e Android' },
+      { value: 'Desde 2021', label: 'experiência mobile', detail: 'Flutter, Dart, iOS e Android' },
       { value: '15+', label: 'segmentos atendidos', detail: 'Design System white-label' },
       { value: '50 mil+', label: 'downloads', detail: 'Kiwi Manga na Google Play' },
       { value: 'Avançado', label: 'inglês', detail: 'Comunicação técnica e times globais' },
@@ -403,7 +403,7 @@ export const en: PortfolioTranslations = {
     title: 'Mobile',
     specialty: 'Dev',
     description:
-      'Mobile developer with professional experience in Flutter and Dart since 2022. At Avanade, I work on Grupo XP solutions, including a white-label Design System, Server-Driven UI, and fraud prevention, with a focus on quality, performance, and scalability.',
+      'Mobile developer with professional experience in Flutter and Dart since 2021. At Avanade, I work on Grupo XP solutions, including a white-label Design System, Server-Driven UI, and fraud prevention, with a focus on quality, performance, and scalability.',
     button: 'Connect on LinkedIn',
     secondaryButton: 'Explore projects',
     scrollLabel: 'Scroll to explore',
@@ -459,7 +459,7 @@ export const en: PortfolioTranslations = {
     eyebrow: 'Snapshot',
     label: 'Career highlights',
     stats: [
-      { value: 'Since 2022', label: 'mobile development', detail: 'Flutter, Dart, iOS & Android' },
+      { value: 'Since 2021', label: 'mobile development', detail: 'Flutter, Dart, iOS & Android' },
       { value: '15+', label: 'industries served', detail: 'White-label Design System' },
       { value: '50K+', label: 'downloads', detail: 'Kiwi Manga on Google Play' },
       { value: 'Advanced', label: 'English', detail: 'Technical & cross-team collaboration' },

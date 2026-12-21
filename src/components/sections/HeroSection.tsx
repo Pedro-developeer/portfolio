@@ -34,7 +34,7 @@ export function HeroSection() {
             </div>
 
             <span className='font-mono text-xs font-medium tracking-wider text-white/75 sm:text-sm'>
-              (2022–2026©)
+              (2021–2026©)
             </span>
           </div>
 
@@ -82,7 +82,7 @@ export function HeroSection() {
             <span className='h-2 w-2 rounded-full bg-[#6d3fe8]' />
             <span>{language === 'en' ? 'Companies & products' : 'Empresas & produtos'}</span>
           </div>
-          <span className='font-mono text-xs text-[#5d5d68] sm:text-sm'>(2022–2026©)</span>
+          <span className='font-mono text-xs text-[#5d5d68] sm:text-sm'>(2021–2026©)</span>
         </div>
 
         <ul className='grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6'>
