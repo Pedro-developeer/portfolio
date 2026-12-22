@@ -1,49 +1,60 @@
 'use client'
 
 import {
+  ArrowDown,
+  ArrowUp,
+  ArrowUpRight,
+  Award,
   Check,
-  ChevronUp,
+  ChevronLeft,
+  ChevronRight,
   Copy,
-  ExternalLink,
+  FileText,
   Github,
+  GraduationCap,
+  Headphones,
   Linkedin,
   Mail,
   MessageCircle,
-  Radio,
-  Rocket,
+  Sparkles,
 } from 'lucide-react'
 import { useState } from 'react'
 import { siteConfig } from '@/config/site'
 import type { Language, PortfolioTranslations } from '@/types/portfolio'
-import { psxAudio } from '@/lib/psxAudio'
 
 interface MissionOverlayProps {
   language: Language
   t: PortfolioTranslations
-  audioUnlocked: boolean
-  onStartMission: () => void
+  tourActive: boolean
+  retroMode: boolean
+  onToggleTour: () => void
+  onToggleRetroMode: () => void
   onJumpToSector: (id: string) => void
   onOpenFullCv: () => void
 }
 
 /**
- * Pure, uncluttered cinematic space waypoints.
- * Zero heavy card walls — lets the 3D PlayStation 1 Astronaut Pedro, Rocket,
- * Planets, Space Stations, Trophy & Moon shine across the CRT Tube TV screen!
+ * Apple-inspired Spatial Editorial Portfolio:
+ * - Natural top-to-bottom scroll driving Astronaut Pedro's 3D ascent from Earth to Moon
+ * - Outcome-driven senior engineering copy (active ownership & measurable impact)
+ * - 100% visual & scannable first; guided audio tour strictly optional
  */
 export function MissionOverlay({
   language,
   t,
-  audioUnlocked,
-  onStartMission,
+  tourActive,
+  retroMode,
+  onToggleTour,
+  onToggleRetroMode,
   onJumpToSector,
   onOpenFullCv,
 }: MissionOverlayProps) {
   const isEn = language === 'en'
   const [copiedEmail, setCopiedEmail] = useState(false)
+  const [activeCareerId, setActiveCareerId] = useState<number>(1)
+  const [recIndex, setRecIndex] = useState<number>(0)
 
   const handleCopyEmail = async () => {
-    psxAudio.playConfirm()
     try {
       await navigator.clipboard.writeText(siteConfig.email)
       setCopiedEmail(true)
@@ -53,47 +64,453 @@ export function MissionOverlay({
     }
   }
 
+  const recs = t.recommendationsSection.recommendationsList
+  const currentRec = recs[recIndex % recs.length]
+
   return (
-    <div className='pointer-events-none relative z-10 flex flex-col px-4 pr-14 sm:px-8 sm:pr-20 md:pointer-events-auto'>
+    <div className='relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:pr-14'>
       {/* ===================================================================== */}
-      {/* SECTOR 07 (VERY TOP · 384,400 KM): MOON SUMMIT — FINALE & LINKEDIN    */}
+      {/* 01 · EARTH LAUNCHPAD (TOP · 0 KM): EXECUTIVE HERO                     */}
       {/* ===================================================================== */}
       <section
-        id='moon-contact'
-        data-sector-id='moon-contact'
-        className='flex min-h-[100svh] flex-col justify-start pb-36 pt-24 sm:justify-center sm:pb-28'
+        id='earth-launchpad'
+        data-sector-id='earth-launchpad'
+        className='flex min-h-[100svh] flex-col justify-center pb-16 pt-24'
       >
-        <div className='hidden max-w-lg md:block'>
-          <p className='font-pixel text-[9px] tracking-widest text-[#5eead4] sm:text-[10px]'>
-            🌕 384,400 KM · {isEn ? 'LUNAR LANDING COMPLETE' : 'POUSO LUNAR CONCLUÍDO'}
-          </p>
-          <h2 className='psx-rgb-text mt-2 font-retro text-3xl font-bold leading-tight text-white sm:text-5xl'>
-            {isEn ? 'TOP OF THE MOON' : 'TOPO DA LUA'}
-          </h2>
-          <p className='mt-3 max-w-md text-xs leading-relaxed text-[#e5dcff] drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)] sm:text-sm'>
-            {isEn
-              ? 'Thank you for flying from Earth to the Moon with me! Connect on LinkedIn or reach out directly below.'
-              : 'Foi um prazer voar da Terra até a Lua com você! Para saber mais sobre mim ou iniciar uma missão juntos, acesse meu LinkedIn:'}
+        <div className='max-w-2xl'>
+          <div className='inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1.5 backdrop-blur-md'>
+            <span className='h-1.5 w-1.5 rounded-full bg-emerald-400' />
+            <span className='font-mono text-[11px] tracking-wide text-slate-300'>
+              {t.meta.availableBadge}
+            </span>
+            <span className='text-white/20'>|</span>
+            <span className='font-mono text-[11px] text-amber-400'>01 · 0 KM</span>
+          </div>
+
+          <h1 className='mt-6 font-display text-4xl font-bold tracking-tight text-white sm:text-6xl sm:leading-[1.05]'>
+            {t.aboutSection.greeting}
+            <span className='mt-1 block bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent'>
+              {t.aboutSection.title}{' '}
+              <span className='bg-gradient-to-r from-amber-300 to-amber-500 bg-clip-text text-transparent'>
+                {t.aboutSection.specialty}
+              </span>
+            </span>
+          </h1>
+
+          <p className='mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg'>
+            {t.aboutSection.description}
           </p>
 
-          <div className='mt-5 flex flex-wrap gap-2.5'>
+          {/* Key Outcome Metrics */}
+          <div className='mt-7 grid grid-cols-1 gap-3 sm:grid-cols-3'>
+            {t.highlightsSection.stats.slice(0, 3).map((stat) => (
+              <div key={stat.label} className='spatial-card rounded-2xl p-4'>
+                <p className='font-display text-xl font-bold tracking-tight text-white sm:text-2xl'>
+                  {stat.value}
+                </p>
+                <p className='mt-0.5 text-xs font-medium text-amber-400/95'>{stat.label}</p>
+                <p className='mt-1 text-[11px] leading-snug text-slate-400'>{stat.detail}</p>
+              </div>
+            ))}
+          </div>
+
+          {/* Primary Actions */}
+          <div className='mt-8 flex flex-wrap items-center gap-3'>
             <a
               href={siteConfig.links.linkedin}
               target='_blank'
               rel='noreferrer'
-              onClick={() => psxAudio.playConfirm()}
-              className='psx-btn-amber animate-psx-pulse px-5 py-3 font-pixel text-[9px] sm:text-[10px]'
+              className='btn-spatial-primary px-6 py-3 text-sm'
             >
               <Linkedin className='h-4 w-4' />
-              {isEn ? 'ACCESS LINKEDIN' : 'ACESSAR LINKEDIN'}
+              {t.aboutSection.button}
+              <ArrowUpRight className='h-4 w-4' />
             </a>
+
+            <button
+              type='button'
+              onClick={() => onJumpToSector('career-belt')}
+              className='btn-spatial-secondary px-5 py-3 text-sm'
+            >
+              {t.aboutSection.secondaryButton}
+              <ArrowDown className='h-4 w-4 text-slate-400' />
+            </button>
+
+            <button
+              type='button'
+              onClick={onOpenFullCv}
+              className='btn-spatial-secondary px-4 py-3 text-sm'
+            >
+              <FileText className='h-4 w-4 text-amber-400' />
+              {isEn ? 'Full CV' : 'Currículo'}
+            </button>
+          </div>
+
+          {/* Subtle Optional Audio Tour Prompt + Natural Downward Scroll Hint */}
+          <div className='mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-400'>
+            <button
+              type='button'
+              onClick={onToggleTour}
+              className='inline-flex items-center gap-2 text-slate-300 transition hover:text-amber-300'
+            >
+              <Headphones className='h-3.5 w-3.5 text-amber-400' />
+              <span>
+                {tourActive
+                  ? isEn
+                    ? 'Guided audio active · click to pause'
+                    : 'Tour guiado em áudio ativo · clique para pausar'
+                  : isEn
+                    ? 'Optional: Listen to 1-min guided audio tour'
+                    : 'Opcional: ouvir apresentação guiada em áudio (PT/EN)'}
+              </span>
+            </button>
+            <span className='hidden text-white/20 sm:inline'>·</span>
+            <span className='inline-flex items-center gap-1.5 font-mono text-[11px] text-slate-500'>
+              <ArrowDown className='h-3 w-3' />
+              {t.aboutSection.scrollLabel}
+            </span>
+          </div>
+        </div>
+      </section>
+
+      {/* ===================================================================== */}
+      {/* 02 · ORBITAL EXPERIENCE (76,000 KM): IMPACT & OWNERSHIP               */}
+      {/* ===================================================================== */}
+      <section
+        id='career-belt'
+        data-sector-id='career-belt'
+        className='flex min-h-[100svh] flex-col justify-center py-24'
+      >
+        <div className='max-w-2xl'>
+          <p className='telemetry-tag'>
+            <span className='text-amber-400'>02</span> · 76,000 KM · {t.careerSection.eyebrow}
+          </p>
+          <h2 className='mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl'>
+            {t.careerSection.title}
+          </h2>
+          <p className='mt-3 max-w-xl text-sm leading-relaxed text-slate-400 sm:text-base'>
+            {t.careerSection.subtitle}
+          </p>
+
+          <div className='mt-7 space-y-3'>
+            {t.careerSection.careerItems.map((item) => {
+              const isOpen = activeCareerId === item.id
+              return (
+                <div
+                  key={item.id}
+                  className={`spatial-card spatial-card-hover rounded-2xl p-5 transition ${
+                    isOpen ? 'border-white/20' : ''
+                  }`}
+                >
+                  <button
+                    type='button'
+                    onClick={() => setActiveCareerId(isOpen ? -1 : item.id)}
+                    className='flex w-full items-start justify-between gap-3 text-left'
+                    aria-expanded={isOpen}
+                  >
+                    <div>
+                      <div className='flex flex-wrap items-center gap-2'>
+                        <h3 className='font-display text-base font-semibold text-white sm:text-lg'>
+                          {item.company}
+                        </h3>
+                        {item.current && (
+                          <span className='rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2 py-0.5 font-mono text-[10px] font-medium text-emerald-300'>
+                            {t.careerSection.presentBadge}
+                          </span>
+                        )}
+                      </div>
+                      <p className='mt-0.5 text-xs text-slate-400 sm:text-sm'>
+                        {item.role} · <span className='font-mono text-amber-400/90'>{item.period}</span>
+                      </p>
+                    </div>
+                    <span className='mt-1 shrink-0 font-mono text-xs text-slate-400'>
+                      {isOpen ? '−' : '+'}
+                    </span>
+                  </button>
+
+                  <p className='mt-3 text-xs leading-relaxed text-slate-300 sm:text-sm'>
+                    {item.description}
+                  </p>
+
+                  {isOpen && (
+                    <div className='mt-4 border-t border-white/10 pt-3.5'>
+                      <ul className='space-y-2 text-xs leading-relaxed text-slate-300 sm:text-[13px]'>
+                        {item.highlights.map((bullet) => (
+                          <li key={bullet} className='flex gap-2.5'>
+                            <span className='mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400' />
+                            <span>{bullet}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      <div className='mt-4 flex flex-wrap gap-1.5'>
+                        {item.tags.map((tag) => (
+                          <span
+                            key={tag}
+                            className='rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-0.5 font-mono text-[10px] text-slate-300'
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ===================================================================== */}
+      {/* 03 · DEEP SPACE PRODUCTS (160,000 KM): SHIPPED CASES                  */}
+      {/* ===================================================================== */}
+      <section
+        id='nebula-projects'
+        data-sector-id='nebula-projects'
+        className='flex min-h-[100svh] flex-col justify-center py-24'
+      >
+        <div className='max-w-2xl'>
+          <p className='telemetry-tag'>
+            <span className='text-amber-400'>03</span> · 160,000 KM · {t.projectsSection.eyebrow}
+          </p>
+          <h2 className='mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl'>
+            {t.projectsSection.title}
+          </h2>
+          <p className='mt-3 max-w-xl text-sm leading-relaxed text-slate-400 sm:text-base'>
+            {t.projectsSection.subtitle}
+          </p>
+
+          <div className='mt-7 space-y-4'>
+            {t.projectsSection.projectsList.map((proj) => (
+              <article
+                key={proj.id}
+                className='spatial-card spatial-card-hover group rounded-2xl p-5 sm:p-6'
+              >
+                <div className='flex flex-wrap items-start justify-between gap-3'>
+                  <div>
+                    <div className='flex flex-wrap items-center gap-2.5'>
+                      <h3 className='font-display text-lg font-semibold text-white'>
+                        {proj.name}
+                      </h3>
+                      <span className='rounded-full border border-amber-400/30 bg-amber-400/10 px-2.5 py-0.5 font-mono text-[10px] font-medium text-amber-300'>
+                        {proj.metric}
+                      </span>
+                    </div>
+                    <p className='mt-0.5 text-xs text-slate-400'>
+                      {proj.subtitle} · {proj.period}
+                    </p>
+                  </div>
+
+                  <a
+                    href={proj.linkProject}
+                    target='_blank'
+                    rel='noreferrer'
+                    className='btn-spatial-secondary px-3.5 py-1.5 text-xs'
+                  >
+                    {proj.isRepository
+                      ? t.projectsSection.repositoryButtonText
+                      : t.projectsSection.buttonText}
+                    <ArrowUpRight className='h-3.5 w-3.5 text-amber-400 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5' />
+                  </a>
+                </div>
+
+                <p className='mt-3 text-xs leading-relaxed text-slate-300 sm:text-sm'>
+                  {proj.description}
+                </p>
+
+                <div className='mt-4 flex flex-wrap gap-1.5'>
+                  {proj.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className='rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-0.5 font-mono text-[10px] text-slate-300'
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ===================================================================== */}
+      {/* 04 · ARCHITECTURE CORE (245,000 KM): ENGINEERING CAPABILITIES         */}
+      {/* ===================================================================== */}
+      <section
+        id='orbit-stack'
+        data-sector-id='orbit-stack'
+        className='flex min-h-[100svh] flex-col justify-center py-24'
+      >
+        <div className='max-w-2xl'>
+          <p className='telemetry-tag'>
+            <span className='text-amber-400'>04</span> · 245,000 KM · {t.skillsSection.eyebrow}
+          </p>
+          <h2 className='mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl'>
+            {t.skillsSection.title}
+          </h2>
+          <p className='mt-3 max-w-xl text-sm leading-relaxed text-slate-400 sm:text-base'>
+            {t.skillsSection.subtitle}
+          </p>
+
+          <div className='mt-7 grid grid-cols-1 gap-3.5 sm:grid-cols-2'>
+            {t.skillsSection.groups.map((group, idx) => (
+              <div key={group.id} className='spatial-card rounded-2xl p-5'>
+                <p className='font-mono text-[10px] uppercase tracking-widest text-amber-400/90'>
+                  0{idx + 1}
+                </p>
+                <h3 className='mt-1 font-display text-sm font-semibold text-white sm:text-base'>
+                  {group.title}
+                </h3>
+                <div className='mt-3 flex flex-wrap gap-1.5'>
+                  {group.skills.map((skill) => (
+                    <span
+                      key={skill}
+                      className='rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1 text-xs text-slate-200'
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ===================================================================== */}
+      {/* 05 · LUNAR ORBIT (320,000 KM): ENDORSEMENTS & CREDENTIALS             */}
+      {/* ===================================================================== */}
+      <section
+        id='lunar-codec'
+        data-sector-id='lunar-codec'
+        className='flex min-h-[100svh] flex-col justify-center py-24'
+      >
+        <div className='max-w-2xl'>
+          <p className='telemetry-tag'>
+            <span className='text-amber-400'>05</span> · 320,000 KM · {t.recommendationsSection.eyebrow}
+          </p>
+          <h2 className='mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl'>
+            {t.recommendationsSection.title}
+          </h2>
+          <p className='mt-3 max-w-xl text-sm leading-relaxed text-slate-400 sm:text-base'>
+            {t.recommendationsSection.subtitle}
+          </p>
+
+          {/* Clean Spotlight Quote Card */}
+          <div className='spatial-card mt-7 rounded-2xl p-6'>
+            <p className='text-sm leading-relaxed text-slate-100 sm:text-base'>
+              “{currentRec.quote}”
+            </p>
+            <div className='mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4'>
+              <div>
+                <p className='font-display text-sm font-semibold text-white'>{currentRec.name}</p>
+                <p className='text-xs text-slate-400'>{currentRec.position}</p>
+              </div>
+              <div className='flex items-center gap-1.5'>
+                <span className='mr-2 font-mono text-[11px] text-slate-500'>
+                  {recIndex + 1} / {recs.length}
+                </span>
+                <button
+                  type='button'
+                  onClick={() => setRecIndex((i) => (i - 1 + recs.length) % recs.length)}
+                  className='btn-spatial-secondary h-8 w-8 p-0'
+                  aria-label={t.recommendationsSection.previousLabel}
+                >
+                  <ChevronLeft className='h-4 w-4' />
+                </button>
+                <button
+                  type='button'
+                  onClick={() => setRecIndex((i) => (i + 1) % recs.length)}
+                  className='btn-spatial-secondary h-8 w-8 p-0'
+                  aria-label={t.recommendationsSection.nextLabel}
+                >
+                  <ChevronRight className='h-4 w-4' />
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Supporting Foundation: Education & Award (positioned cleanly as credentials, not student identity) */}
+          <div className='mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2'>
+            <div className='spatial-card flex items-start gap-3 rounded-2xl p-4'>
+              <div className='flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04]'>
+                <GraduationCap className='h-4 w-4 text-indigo-300' />
+              </div>
+              <div>
+                <p className='font-mono text-[10px] uppercase tracking-wider text-slate-400'>
+                  {t.educationSection.educationHeading} · {t.educationSection.educationPeriod}
+                </p>
+                <p className='mt-0.5 text-sm font-semibold text-white'>{t.educationSection.degree}</p>
+                <p className='text-xs text-slate-400'>{t.educationSection.institution}</p>
+              </div>
+            </div>
+
+            <div className='spatial-card flex items-start gap-3 rounded-2xl p-4'>
+              <div className='flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-amber-400/20 bg-amber-400/10'>
+                <Award className='h-4 w-4 text-amber-400' />
+              </div>
+              <div>
+                <p className='font-mono text-[10px] uppercase tracking-wider text-amber-400/90'>
+                  {t.educationSection.awardHeading} · {t.educationSection.awardPeriod}
+                </p>
+                <p className='mt-0.5 text-sm font-semibold text-white'>{t.educationSection.awardName}</p>
+                <p className='text-xs text-slate-400'>{t.educationSection.awardDescription}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ===================================================================== */}
+      {/* 06 · MOON SUMMIT (384,400 KM): CONTACT FINALE & MINIMAL FOOTER        */}
+      {/* ===================================================================== */}
+      <section
+        id='moon-contact'
+        data-sector-id='moon-contact'
+        className='flex min-h-[100svh] flex-col justify-between pb-10 pt-24'
+      >
+        <div className='my-auto max-w-2xl'>
+          <p className='telemetry-tag'>
+            <span className='text-amber-400'>06</span> · 384,400 KM · {t.contactSection.eyebrow}
+          </p>
+          <h2 className='mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-5xl'>
+            {t.contactSection.title}
+          </h2>
+          <p className='mt-4 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base'>
+            {t.contactSection.description}
+          </p>
+
+          <div className='mt-7 flex flex-wrap gap-3'>
+            <a
+              href={siteConfig.links.linkedin}
+              target='_blank'
+              rel='noreferrer'
+              className='btn-spatial-primary px-6 py-3 text-sm'
+            >
+              <Linkedin className='h-4 w-4' />
+              LinkedIn
+              <ArrowUpRight className='h-4 w-4' />
+            </a>
+
+            <button
+              type='button'
+              onClick={handleCopyEmail}
+              className='btn-spatial-secondary px-5 py-3 text-sm'
+            >
+              {copiedEmail ? (
+                <Check className='h-4 w-4 text-emerald-400' />
+              ) : (
+                <Copy className='h-4 w-4 text-slate-400' />
+              )}
+              {copiedEmail ? t.contactSection.copiedEmailText : siteConfig.email}
+            </button>
 
             <a
               href={siteConfig.links.github}
               target='_blank'
               rel='noreferrer'
-              onClick={() => psxAudio.playConfirm()}
-              className='psx-btn px-4 py-3 font-retro text-xs font-bold'
+              className='btn-spatial-secondary px-4 py-3 text-sm'
             >
               <Github className='h-4 w-4' />
               GitHub
@@ -103,291 +520,63 @@ export function MissionOverlay({
               href={siteConfig.links.whatsapp}
               target='_blank'
               rel='noreferrer'
-              onClick={() => psxAudio.playConfirm()}
-              className='psx-btn px-4 py-3 font-retro text-xs font-bold'
+              className='btn-spatial-secondary px-4 py-3 text-sm'
             >
-              <MessageCircle className='h-4 w-4 text-[#5eead4]' />
+              <MessageCircle className='h-4 w-4 text-emerald-400' />
               WhatsApp
             </a>
 
-            <button
-              type='button'
-              onClick={handleCopyEmail}
-              className='psx-btn px-4 py-3 font-retro text-xs font-bold'
-            >
-              {copiedEmail ? <Check className='h-4 w-4 text-[#5eead4]' /> : <Copy className='h-4 w-4' />}
-              {copiedEmail ? t.contactSection.copiedEmailText : 'E-mail'}
-            </button>
-
             <a
               href={siteConfig.links.email}
-              onClick={() => psxAudio.playConfirm()}
-              className='psx-btn px-3 py-3 text-xs'
-              aria-label='Send email'
-              title={siteConfig.email}
+              className='btn-spatial-secondary px-4 py-3 text-sm'
+              aria-label={t.contactSection.buttonText}
             >
-              <Mail className='h-4 w-4 text-[#ffbe76]' />
+              <Mail className='h-4 w-4 text-amber-400' />
             </a>
           </div>
+        </div>
 
-          <div className='mt-5 flex flex-wrap items-center gap-3'>
+        {/* Minimal Footer with Discreet Retro PS1 Easter-Egg Toggle */}
+        <footer className='mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-slate-500'>
+          <span>
+            © {new Date().getFullYear()} {t.footer.rights}
+          </span>
+
+          <div className='flex flex-wrap items-center gap-4'>
             <button
               type='button'
-              onClick={() => {
-                psxAudio.playConfirm()
-                onOpenFullCv()
-              }}
-              className='font-pixel text-[8px] text-[#c4b5fd] underline-offset-4 hover:text-[#ffbe76] hover:underline'
+              onClick={onOpenFullCv}
+              className='text-slate-400 transition hover:text-white'
             >
-              [💾 {isEn ? 'OPEN FULL WRITTEN CV' : 'ABRIR CURRÍCULO COMPLETO'}]
-            </button>
-            <button
-              type='button'
-              onClick={() => {
-                psxAudio.playThruster()
-                onJumpToSector('earth-launchpad')
-              }}
-              className='font-pixel text-[8px] text-[#a78bfa] underline-offset-4 hover:text-white hover:underline'
-            >
-              [▼ {isEn ? 'REPLAY FROM EARTH' : 'RECOMEÇAR DA TERRA'}]
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* ===================================================================== */}
-      {/* SECTOR 06 (320,000 KM): LUNAR ORBIT — CREW RADIO ENDORSEMENTS         */}
-      {/* ===================================================================== */}
-      <section
-        id='lunar-codec'
-        data-sector-id='lunar-codec'
-        className='flex min-h-[100svh] flex-col justify-start pb-36 pt-24 sm:justify-center sm:pb-28'
-      >
-        <div className='hidden max-w-md md:block'>
-          <p className='font-pixel text-[9px] text-[#ffbe76]'>
-            📡 320,000 KM · CODEC 140.85 MHz
-          </p>
-          <h2 className='psx-rgb-text mt-2 font-retro text-3xl font-bold text-white sm:text-4xl'>
-            {t.recommendationsSection.title}
-          </h2>
-          <div className='mt-3 flex flex-wrap gap-1.5'>
-            {t.recommendationsSection.recommendationsList.map((r) => (
-              <span
-                key={r.id}
-                className='border border-[#7c3aed]/70 bg-[#120628]/70 px-2.5 py-1 text-[11px] text-[#e5dcff] backdrop-blur-sm'
-              >
-                ★ {r.name}
-              </span>
-            ))}
-          </div>
-          <button
-            type='button'
-            onClick={() => {
-              psxAudio.playConfirm()
-              onOpenFullCv()
-            }}
-            className='mt-4 font-pixel text-[8px] text-[#5eead4] hover:underline'
-          >
-            ▸ {isEn ? 'READ FULL RECOMMENDATIONS' : 'LER RECOMENDAÇÕES COMPLETAS'}
-          </button>
-        </div>
-      </section>
-
-      {/* ===================================================================== */}
-      {/* SECTOR 05 (240,000 KM): PURPLE NEBULA — AUTHOR PROJECTS               */}
-      {/* ===================================================================== */}
-      <section
-        id='nebula-projects'
-        data-sector-id='nebula-projects'
-        className='flex min-h-[100svh] flex-col justify-start pb-36 pt-24 sm:justify-center sm:pb-28'
-      >
-        <div className='hidden max-w-md md:block'>
-          <p className='font-pixel text-[9px] text-[#c084fc]'>
-            💿 240,000 KM · {t.projectsSection.eyebrow.toUpperCase()}
-          </p>
-          <h2 className='psx-rgb-text mt-2 font-retro text-3xl font-bold text-white sm:text-4xl'>
-            {t.projectsSection.title}
-          </h2>
-
-          <div className='mt-4 flex flex-col gap-2'>
-            {t.projectsSection.projectsList.map((proj, idx) => (
-              <a
-                key={proj.id}
-                href={proj.linkProject}
-                target='_blank'
-                rel='noreferrer'
-                onClick={() => psxAudio.playConfirm()}
-                className='group inline-flex items-center justify-between gap-3 border-l-4 border-[#ff9e3b] bg-[#120628]/65 px-3 py-2 backdrop-blur-sm transition hover:bg-[#230e4d]/85'
-              >
-                <div>
-                  <span className='font-pixel text-[8px] text-[#ffbe76]'>DISC 0{idx + 1}</span>
-                  <p className='font-retro text-sm font-bold text-white'>
-                    {proj.name}{' '}
-                    <span className='font-mono text-[11px] font-normal text-[#c4b5fd]'>
-                      · {proj.metric}
-                    </span>
-                  </p>
-                </div>
-                <ExternalLink className='h-3.5 w-3.5 shrink-0 text-[#a78bfa] transition group-hover:text-[#ffbe76]' />
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ===================================================================== */}
-      {/* SECTOR 04 (150,000 KM): DEEP SPACE — CAREER PROGRESSION               */}
-      {/* ===================================================================== */}
-      <section
-        id='career-belt'
-        data-sector-id='career-belt'
-        className='flex min-h-[100svh] flex-col justify-start pb-36 pt-24 sm:justify-center sm:pb-28'
-      >
-        <div className='hidden max-w-md md:block'>
-          <p className='font-pixel text-[9px] text-[#818cf8]'>
-            🛸 150,000 KM · 2022 → {isEn ? 'PRESENT' : 'ATUAL'}
-          </p>
-          <h2 className='psx-rgb-text mt-2 font-retro text-3xl font-bold text-white sm:text-4xl'>
-            {t.careerSection.title}
-          </h2>
-
-          <div className='mt-4 space-y-2 border-l-2 border-[#7c3aed]/70 pl-3.5'>
-            {t.careerSection.careerItems.slice(0, 4).map((item) => (
-              <div key={item.id} className='flex items-baseline justify-between gap-2'>
-                <span className='font-retro text-xs font-bold text-white sm:text-sm'>
-                  {item.current ? '★ ' : '▸ '}
-                  {item.company.split('–')[0].trim()}
-                </span>
-                <span className='font-mono text-[10px] text-[#ffbe76]'>{item.period}</span>
-              </div>
-            ))}
-          </div>
-
-          <button
-            type='button'
-            onClick={() => {
-              psxAudio.playConfirm()
-              onOpenFullCv()
-            }}
-            className='mt-4 font-pixel text-[8px] text-[#c4b5fd] hover:text-[#ffbe76] hover:underline'
-          >
-            ▸ {isEn ? 'INSPECT FULL CAREER LOG' : 'VER DETALHES DAS EXPERIÊNCIAS'}
-          </button>
-        </div>
-      </section>
-
-      {/* ===================================================================== */}
-      {/* SECTOR 03 (85,000 KM): LOW ORBIT — TECH STACK & MATERIA               */}
-      {/* ===================================================================== */}
-      <section
-        id='orbit-stack'
-        data-sector-id='orbit-stack'
-        className='flex min-h-[100svh] flex-col justify-start pb-36 pt-24 sm:justify-center sm:pb-28'
-      >
-        <div className='hidden max-w-md md:block'>
-          <p className='font-pixel text-[9px] text-[#5eead4]'>
-            🛰️ 85,000 KM · {t.skillsSection.eyebrow.toUpperCase()}
-          </p>
-          <h2 className='psx-rgb-text mt-2 font-retro text-3xl font-bold text-white sm:text-4xl'>
-            Flutter · Dart · SDUI
-          </h2>
-          <div className='mt-3 flex flex-wrap gap-1.5'>
-            {siteConfig.marqueeStack.slice(0, 10).map((tech) => (
-              <span
-                key={tech}
-                className='border border-[#6d3fe8]/80 bg-[#14072c]/70 px-2.5 py-1 font-mono text-[11px] text-[#f3edff] backdrop-blur-sm'
-              >
-                ◆ {tech}
-              </span>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ===================================================================== */}
-      {/* SECTOR 02 (35,000 KM): STRATOSPHERE — PUC GOIÁS & HACKATHON           */}
-      {/* ===================================================================== */}
-      <section
-        id='stratosphere-origin'
-        data-sector-id='stratosphere-origin'
-        className='flex min-h-[100svh] flex-col justify-start pb-36 pt-24 sm:justify-center sm:pb-28'
-      >
-        <div className='hidden max-w-md md:block'>
-          <p className='font-pixel text-[9px] text-[#fbbf24]'>
-            🎓 35,000 KM · 2021 – 2023
-          </p>
-          <h2 className='psx-rgb-text mt-2 font-retro text-3xl font-bold text-white sm:text-4xl'>
-            PUC Goiás & I HACKA PUC
-          </h2>
-          <p className='mt-2.5 text-xs text-[#fde68a] drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)] sm:text-sm'>
-            🏆 {t.educationSection.awardName} · {t.educationSection.degree}
-          </p>
-          <p className='mt-1.5 text-xs text-[#d6c8ff] drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]'>
-            {isEn ? 'Origin of PetWiz · First Flutter launch' : 'Origem do PetWiz · Primeiro voo em Flutter'}
-          </p>
-        </div>
-      </section>
-
-      {/* ===================================================================== */}
-      {/* SECTOR 01 (VERY BOTTOM · 0 KM · START HERE): EARTH LAUNCHPAD          */}
-      {/* ===================================================================== */}
-      <section
-        id='earth-launchpad'
-        data-sector-id='earth-launchpad'
-        className='flex min-h-[100svh] flex-col justify-start pb-40 pt-20 sm:justify-center sm:pb-32'
-      >
-        <div className='hidden max-w-lg md:block'>
-          {/* Clear upward scroll usability indicator */}
-          <div className='mb-3 inline-flex items-center gap-2 border-2 border-[#ff9e3b] bg-[#160830]/80 px-3 py-1.5 font-pixel text-[8px] text-[#ffbe76] backdrop-blur-sm sm:text-[9px]'>
-            <ChevronUp className='h-4 w-4 animate-psx-float text-[#ff9e3b]' />
-            <span>
-              {isEn
-                ? 'SCROLL UP ▲ TO FLY FROM EARTH TO THE MOON'
-                : 'ROLE PARA CIMA ▲ PARA SUBIR ATÉ A LUA'}
-            </span>
-          </div>
-
-          <p className='font-pixel text-[9px] tracking-widest text-[#5eead4] sm:text-[10px]'>
-            🌍 000,000 KM · {t.meta.availableBadge.toUpperCase()}
-          </p>
-          <h1 className='psx-rgb-text mt-2 font-retro text-4xl font-bold leading-none text-white sm:text-6xl'>
-            ASTRONAUTA
-            <span className='block text-[#ffbe76]'>PEDRO</span>
-          </h1>
-          <p className='mt-3 max-w-md text-xs leading-relaxed text-[#e8e0ff] drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] sm:text-sm'>
-            {isEn
-              ? 'Mobile Developer (Flutter · Dart · iOS · Android). Turn on the space radio and scroll UP to follow my career all the way to the Moon.'
-              : 'Dev Mobile (Flutter · Dart · iOS · Android). Ligue o rádio espacial e role PARA CIMA para acompanhar minha trajetória até o topo da Lua.'}
-          </p>
-
-          <div className='mt-5 flex flex-wrap items-center gap-3'>
-            <button
-              type='button'
-              onClick={onStartMission}
-              className='psx-btn-amber animate-psx-pulse px-5 py-3.5 font-pixel text-[9px] sm:text-[10px]'
-            >
-              {audioUnlocked ? <Rocket className='h-4 w-4' /> : <Radio className='h-4 w-4' />}
-              {audioUnlocked
-                ? isEn
-                  ? 'LAUNCH UPWARD ▲'
-                  : 'DECOLAR PARA A LUA ▲'
-                : isEn
-                  ? 'START RADIO & LAUNCH ▲'
-                  : 'INICIAR RÁDIO & DECOLAR ▲'}
+              {isEn ? 'Structured CV' : 'Currículo Completo'}
             </button>
 
             <button
               type='button'
-              onClick={() => {
-                psxAudio.playConfirm()
-                onOpenFullCv()
-              }}
-              className='psx-btn px-3.5 py-3.5 font-pixel text-[8px]'
+              onClick={onToggleRetroMode}
+              className={`inline-flex items-center gap-1.5 transition ${
+                retroMode ? 'text-amber-400' : 'text-slate-500 hover:text-slate-300'
+              }`}
+              title={
+                isEn
+                  ? 'Toggle optional PlayStation 1 retro filter'
+                  : 'Ativar/desativar filtro retrô PlayStation 1 (opcional)'
+              }
             >
-              💾 {isEn ? 'FULL CV' : 'CURRÍCULO'}
+              <Sparkles className='h-3 w-3' />
+              <span>{retroMode ? 'Retro PS1: ON' : 'Retro PS1'}</span>
+            </button>
+
+            <button
+              type='button'
+              onClick={() => onJumpToSector('earth-launchpad')}
+              className='inline-flex items-center gap-1 text-slate-400 transition hover:text-white'
+            >
+              <ArrowUp className='h-3.5 w-3.5' />
+              {t.footer.backToTop}
             </button>
           </div>
-        </div>
+        </footer>
       </section>
     </div>
   )

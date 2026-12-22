@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Free Bilingual Neural Voice Generator for Astronauta Pedro (PT-BR & EN-US).
+Free Bilingual Neural Voice Generator for Pedro Henrique's Portfolio (PT-BR & EN-US).
 Default provider: Microsoft Edge Neural TTS (100% free, zero API key required).
 Optional provider: ElevenLabs API (auto-enabled if ELEVENLABS_API_KEY is set).
 
@@ -18,114 +18,94 @@ import edge_tts
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "public" / "audio"
 
-# Free neural male voices (warm, youthful, natural)
 PT_VOICE = os.environ.get("PSX_VOICE_PT", "pt-BR-AntonioNeural")
 EN_VOICE = os.environ.get("PSX_VOICE_EN", "en-US-AndrewNeural")
 
-PT_RATE = "+6%"
-PT_PITCH = "+6Hz"
-EN_RATE = "+3%"
+PT_RATE = "+5%"
+PT_PITCH = "+4Hz"
+EN_RATE = "+2%"
 EN_PITCH = "+0Hz"
 
 ELEVENLABS_API_KEY = os.environ.get("ELEVENLABS_API_KEY", "").strip()
 ELEVENLABS_VOICE_ID = os.environ.get("ELEVENLABS_VOICE_ID", "pNInz6obpgDQGcFmaJgB")
 
-# Natural spoken scripts optimized for expressive prosody and acronym pronunciation
+# Executive, outcome-driven guided tour scripts synced with the 6 chapters
 SPOKEN_SCRIPTS = {
     "earth-launchpad": {
         "pt": (
-            "Oi! Eu sou o Astronauta Pedro, desenvolvedor mobile, "
-            "e esse aqui é o meu perfil espacial. "
-            "Role para cima para decolar comigo da Terra até o topo da Lua "
-            "e conhecer a minha trajetória!"
+            "Olá, eu sou o Pedro Henrique, engenheiro mobile. "
+            "Projeto Design Systems white-label e arquiteturas Server-Driven UI "
+            "para mais de quinze segmentos do Grupo XP, "
+            "e levo produtos mobile próprios do conceito a mais de cinquenta mil downloads."
         ),
         "en": (
-            "Hey! I'm Astronaut Pedro, a mobile developer, "
-            "and this is my space portfolio. "
-            "Scroll up to launch with me from Earth all the way to the top of the Moon "
-            "and explore my journey!"
-        ),
-    },
-    "stratosphere-origin": {
-        "pt": (
-            "Atravessando a estratosfera! "
-            "Tudo começou na PUC Goiás, em Análise e Desenvolvimento de Sistemas, "
-            "onde conquistei o primeiro lugar no primeiro Hacka PUC, "
-            "dando origem ao aplicativo PetWiz."
-        ),
-        "en": (
-            "Crossing the stratosphere! "
-            "It all began at PUC Goiás in Systems Analysis and Development, "
-            "where I won first place at the first Hacka PUC, "
-            "sparking the PetWiz mobile app."
-        ),
-    },
-    "orbit-stack": {
-        "pt": (
-            "Órbita baixa atingida! "
-            "Aqui flutuam as tecnologias que uso no dia a dia: "
-            "Flutter e Dart desde dois mil e vinte e dois, Clean Architecture, "
-            "Server-Driven UI, testes Golden, Swift, Kotlin e publicação nas lojas."
-        ),
-        "en": (
-            "Low orbit reached! "
-            "Orbiting around us is my daily tech arsenal: "
-            "Flutter and Dart since twenty twenty-two, Clean Architecture, "
-            "Server-Driven UI, Golden Tests, Swift, Kotlin, and app store releases."
+            "Hi, I'm Pedro Henrique, a mobile engineer. "
+            "I architect white-label Design Systems and Server-Driven UI across fifteen-plus Grupo XP verticals, "
+            "and ship independent mobile products past fifty thousand downloads."
         ),
     },
     "career-belt": {
         "pt": (
-            "Subindo pelo cinturão da minha carreira: "
-            "passei pela Ubistart, Megaleios e Sankhya no projeto BIA dois ponto zero. "
-            "Hoje atuo na Avanade para o Grupo XP, "
-            "evoluindo um Design System white-label para mais de quinze segmentos e soluções antifraude."
+            "Na Avanade para o Grupo XP, escalo componentes white-label, Server-Driven UI, "
+            "testes Golden e camadas críticas de prevenção a fraudes. "
+            "Antes disso, conduzi entregas centrais no BIA dois ponto zero da Sankhya, "
+            "mantive apps iOS nativos em Swift e modernizei arquiteturas Flutter na Megaleios e Ubistart."
         ),
         "en": (
-            "Climbing through my career belt: "
-            "from Ubistart, Megaleios, and Sankhya on the BIA two point zero project, "
-            "to Avanade for Grupo XP Inc., evolving a white-label Design System "
-            "for over fifteen industries and anti-fraud solutions."
+            "At Avanade for Grupo XP, I scale white-label Design System components, Server-Driven UI, "
+            "Golden Tests, and critical anti-fraud layers. "
+            "Previously, I delivered core modules for Sankhya BIA two point zero, "
+            "maintained native Swift iOS apps, and modernized Flutter architectures at Megaleios and Ubistart."
         ),
     },
     "nebula-projects": {
         "pt": (
-            "Entramos na nebulosa dos meus projetos autorais! "
-            "O Kiwi Manga, com mais de cinquenta mil downloads na Google Play, "
-            "o Wealt para finanças pessoais, "
-            "e o DojoFlow, projeto open source no GitHub."
+            "Em produtos autorais, idealizei, arquitetei e publiquei o Kiwi Manga, "
+            "que ultrapassou cinquenta mil downloads orgânicos na Google Play. "
+            "Também desenvolvo o aplicativo de finanças pessoais Wealt "
+            "e mantenho o DojoFlow em código aberto no GitHub."
         ),
         "en": (
-            "Entering the nebula of my independent apps! "
-            "Kiwi Manga with over fifty thousand downloads on Google Play, "
-            "Wealt for personal finance, "
-            "and DojoFlow, an open-source project on GitHub."
+            "On the product side, I conceived, architected, and launched Kiwi Manga "
+            "past fifty thousand organic Google Play downloads. "
+            "I also build the Wealt personal finance app "
+            "and maintain DojoFlow open-source on GitHub."
+        ),
+    },
+    "orbit-stack": {
+        "pt": (
+            "Minha engenharia combina Flutter, Dart, Swift e Kotlin com Clean Architecture, "
+            "Server-Driven UI, testes automatizados de widget e Golden, "
+            "observabilidade com Dynatrace e esteiras completas até a App Store e Google Play."
+        ),
+        "en": (
+            "My engineering practice pairs Flutter, Dart, Swift, and Kotlin with Clean Architecture, "
+            "Server-Driven UI, automated Widget and Golden testing, "
+            "Dynatrace observability, and end-to-end delivery to the App Store and Google Play."
         ),
     },
     "lunar-codec": {
         "pt": (
-            "Sinal de rádio detectado em órbita lunar! "
-            "Ao longo dessa jornada, trabalhei com gestores, professores e engenheiros incríveis "
-            "que deixaram recomendações sobre a nossa colaboração."
+            "Ao longo dessa trajetória, recebi recomendações diretas de gestores de projeto, "
+            "engenheiros e professores, além da formação em Análise e Desenvolvimento de Sistemas "
+            "na PUC Goiás e do primeiro lugar no primeiro Hacka PUC."
         ),
         "en": (
-            "Radio signal detected in lunar orbit! "
-            "Along this mission, I worked with awesome managers, professors, and engineers "
-            "who shared recommendations about our teamwork."
+            "Along the way, I've earned direct endorsements from project managers, "
+            "engineers, and faculty, backed by my Systems Analysis and Development degree "
+            "at PUC Goiás and a first-place hackathon win."
         ),
     },
     "moon-contact": {
         "pt": (
-            "Pouso lunar concluído! Chegamos ao topo da Lua. "
-            "Foi um prazer conhecer você nessa viagem. "
-            "Se quiser saber mais sobre mim ou conversar sobre um novo desafio, "
-            "acesse o meu LinkedIn logo aqui!"
+            "Chegamos ao topo da Lua. "
+            "Se você busca um engenheiro mobile focado em escala, arquitetura e resultado de produto, "
+            "vamos conversar pelo LinkedIn ou e-mail logo aqui."
         ),
         "en": (
-            "Lunar landing complete! We made it to the top of the Moon. "
-            "It was a pleasure meeting you on this journey. "
-            "If you want to know more or talk about a new challenge, "
-            "reach out on my LinkedIn right here!"
+            "We've reached the Lunar Summit. "
+            "If you're looking for a mobile engineer focused on scale, architecture, and product outcomes, "
+            "let's connect on LinkedIn or email right here."
         ),
     },
 }
@@ -173,7 +153,7 @@ async def generate_edge(text: str, voice: str, rate: str, pitch: str, out_path: 
 
 
 async def main() -> None:
-    sem = asyncio.Semaphore(3)
+    sem = asyncio.Semaphore(1)
 
     async def run_item(sector_id: str, lang: str, text: str) -> None:
         out_path = OUT_DIR / lang / f"{sector_id}.mp3"
@@ -185,6 +165,7 @@ async def main() -> None:
                 rate = PT_RATE if lang == "pt" else EN_RATE
                 pitch = PT_PITCH if lang == "pt" else EN_PITCH
                 await generate_edge(text, voice, rate, pitch, out_path)
+            await asyncio.sleep(0.4)
 
     jobs = []
     for sector_id, texts in SPOKEN_SCRIPTS.items():

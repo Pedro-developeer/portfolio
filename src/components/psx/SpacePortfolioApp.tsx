@@ -13,150 +13,114 @@ const EMOTE_CYCLE: AstronautEmote[] = ['wave', 'flip', 'boost', 'salute']
 export function SpacePortfolioApp() {
   const { language, toggleLanguage, translations } = useLanguage()
 
-  const progressRef = useRef(0) // 0 = Earth Launchpad (bottom), 1 = Moon Summit (top)
+  // Natural top-to-bottom progress: 0 = Earth Launchpad (top), 1 = Moon Summit (bottom)
+  const progressRef = useRef(0)
   const velocityRef = useRef(0)
   const speakingRef = useRef(false)
   const lastScrollYRef = useRef(0)
-  const moonCelebratedRef = useRef(false)
   const emoteIdxRef = useRef(0)
   const activeSectorRef = useRef('earth-launchpad')
   const languageRef = useRef(language)
   languageRef.current = language
+  const tourActiveRef = useRef(false)
 
   const [progress, setProgress] = useState(0)
   const [activeSectorId, setActiveSectorId] = useState('earth-launchpad')
   const [visitedSectors, setVisitedSectors] = useState<string[]>(['earth-launchpad'])
   const [memoryCardOpen, setMemoryCardOpen] = useState(false)
   const [speaking, setSpeaking] = useState(false)
-  const [audioUnlocked, setAudioUnlocked] = useState(false)
-  const [scrollHintVisible, setScrollHintVisible] = useState(false)
-  const [readyAtBase, setReadyAtBase] = useState(false)
+  const [tourActive, setTourActive] = useState(false) // Strictly OFF by default!
+  const [retroMode, setRetroMode] = useState(false) // Crisp HD Editorial by default!
   const [emoteSignal, setEmoteSignal] = useState<EmoteSignal>({ type: 'wave', seq: 0 })
 
-  // Sync audio state reactively
+  tourActiveRef.current = tourActive
+
+  // Sync audio speaking state reactively
   useEffect(() => {
     const sync = () => {
       const spk = psxAudio.isSpeaking()
       setSpeaking(spk)
       speakingRef.current = spk
-      setAudioUnlocked(psxAudio.isUnlocked())
     }
     sync()
     return psxAudio.subscribe(sync)
   }, [])
 
-  // Keep bilingual audio engine synced with active language & replay current sector if speaking
+  // Keep bilingual audio synced if user toggles language while guided tour is active
   useEffect(() => {
     psxAudio.setLanguage(language)
-    if (psxAudio.isUnlocked() && psxAudio.isVoiceEnabled() && psxAudio.isSpeaking()) {
+    if (tourActiveRef.current && psxAudio.isSpeaking()) {
       psxAudio.playRadioVoice(activeSectorRef.current, true, language)
     }
   }, [language])
 
-  // Start BGM + Astronaut Pedro speaking immediately on open (with instant unlock on first interaction if browser blocks autoplay)
-  useEffect(() => {
-    psxAudio.tryAutoStart(activeSectorRef.current, languageRef.current)
-
-    const handleFirstGesture = () => {
-      if (!psxAudio.isUnlocked()) {
-        psxAudio.unlockAndStart(activeSectorRef.current, languageRef.current)
-      }
-      window.removeEventListener('pointerdown', handleFirstGesture)
-      window.removeEventListener('touchstart', handleFirstGesture)
-      window.removeEventListener('wheel', handleFirstGesture)
-      window.removeEventListener('keydown', handleFirstGesture)
-    }
-    window.addEventListener('pointerdown', handleFirstGesture, { passive: true })
-    window.addEventListener('touchstart', handleFirstGesture, { passive: true })
-    window.addEventListener('wheel', handleFirstGesture, { passive: true })
-    window.addEventListener('keydown', handleFirstGesture)
-    return () => {
-      window.removeEventListener('pointerdown', handleFirstGesture)
-      window.removeEventListener('touchstart', handleFirstGesture)
-      window.removeEventListener('wheel', handleFirstGesture)
-      window.removeEventListener('keydown', handleFirstGesture)
-    }
-  }, [])
-
   const triggerEmote = useCallback((forced?: AstronautEmote) => {
-    psxAudio.unlockAndStart()
-    psxAudio.playEmote()
+    if (tourActiveRef.current) {
+      psxAudio.playEmote()
+    }
     const nextType = forced ?? EMOTE_CYCLE[emoteIdxRef.current % EMOTE_CYCLE.length]
     emoteIdxRef.current += 1
     setEmoteSignal((prev) => ({ type: nextType, seq: prev.seq + 1 }))
   }, [])
 
+  const handleToggleTour = useCallback(() => {
+    if (!tourActiveRef.current) {
+      // Turn ON optional guided audio tour (1 click — starts cleanly!)
+      tourActiveRef.current = true
+      setTourActive(true)
+      psxAudio.setMuted(false)
+      psxAudio.unlockAndStart(activeSectorRef.current, languageRef.current)
+      triggerEmote('wave')
+    } else if (psxAudio.isSpeaking()) {
+      // Pause voice cleanly while keeping tour player visible
+      psxAudio.stopVoice()
+    } else {
+      // Resume narration for active section
+      psxAudio.setMuted(false)
+      psxAudio.playRadioVoice(activeSectorRef.current, true, languageRef.current)
+    }
+  }, [triggerEmote])
+
+  const handleCloseTour = useCallback(() => {
+    tourActiveRef.current = false
+    setTourActive(false)
+    psxAudio.setMuted(true)
+  }, [])
+
   const markSectorChange = useCallback((sectorId: string) => {
     activeSectorRef.current = sectorId
-    setVisitedSectors((prev) => {
-      const isNew = !prev.includes(sectorId)
-      if (isNew && sectorId === 'moon-contact' && !moonCelebratedRef.current) {
-        moonCelebratedRef.current = true
-        psxAudio.playMoonLanding()
-      } else if (isNew) {
-        psxAudio.playSectorUnlock()
-      }
-      return isNew ? [...prev, sectorId] : prev
-    })
+    setVisitedSectors((prev) => (prev.includes(sectorId) ? prev : [...prev, sectorId]))
 
-    // Play Astronaut Pedro's natural space-radio narration for the newly entered sector!
-    if (psxAudio.isUnlocked() && psxAudio.isVoiceEnabled()) {
+    // Only narrate automatically when the visitor explicitly opted into the Guided Audio Tour
+    if (tourActiveRef.current) {
       psxAudio.playRadioVoice(sectorId, false, languageRef.current)
     }
   }, [])
 
-  const scrollToSector = useCallback((sectorId: string, instant = false) => {
+  const scrollToSector = useCallback((sectorId: string) => {
     const el = document.getElementById(sectorId)
     if (!el) return
-    el.scrollIntoView({ behavior: instant ? 'auto' : 'smooth', block: 'center' })
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }, [])
 
-  // Start cleanly at the BOTTOM of the mission (Earth Launchpad, Altitude 0 km!)
-  useEffect(() => {
-    if ('scrollRestoration' in window.history) {
-      window.history.scrollRestoration = 'manual'
-    }
-
-    const jumpToBottom = () => {
-      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight)
-      window.scrollTo({ top: maxScroll, behavior: 'auto' })
-      lastScrollYRef.current = maxScroll
-      progressRef.current = 0
-      setProgress(0)
-      setActiveSectorId('earth-launchpad')
-      activeSectorRef.current = 'earth-launchpad'
-      setReadyAtBase(true)
-    }
-
-    jumpToBottom()
-    const id1 = requestAnimationFrame(jumpToBottom)
-    const t1 = setTimeout(jumpToBottom, 120)
-
-    return () => {
-      cancelAnimationFrame(id1)
-      clearTimeout(t1)
-    }
-  }, [])
-
-  // Track bottom-to-top ascension progress, scroll velocity, and active sector
+  // Natural TOP-TO-BOTTOM scroll progress driving the 3D Earth -> Moon ascent!
   useEffect(() => {
     let rafThrottle = 0
-    let hintTimer: ReturnType<typeof setTimeout> | null = null
     let voiceDebounce: ReturnType<typeof setTimeout> | null = null
 
     const computeScroll = () => {
       rafThrottle = 0
       const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
       const currentY = window.scrollY
-      const norm = Math.max(0, Math.min(1, 1 - currentY / maxScroll))
-      const deltaY = lastScrollYRef.current - currentY
+      const norm = Math.max(0, Math.min(1, currentY / maxScroll))
+      const deltaY = currentY - lastScrollYRef.current
       lastScrollYRef.current = currentY
 
       progressRef.current = norm
       velocityRef.current = Math.max(-1, Math.min(1, deltaY / 85))
       setProgress(norm)
 
-      const centerY = window.innerHeight * 0.5
+      const centerY = window.innerHeight * 0.45
       let closestId = 'earth-launchpad'
       let closestDist = Infinity
       for (const s of MISSION_SECTORS) {
@@ -180,17 +144,11 @@ export function SpacePortfolioApp() {
       })
     }
 
+    computeScroll()
+
     const onScroll = () => {
       if (!rafThrottle) {
         rafThrottle = requestAnimationFrame(computeScroll)
-      }
-    }
-
-    const onWheel = (e: WheelEvent) => {
-      if (progressRef.current <= 0.015 && e.deltaY > 12) {
-        setScrollHintVisible(true)
-        if (hintTimer) clearTimeout(hintTimer)
-        hintTimer = setTimeout(() => setScrollHintVisible(false), 2600)
       }
     }
 
@@ -198,95 +156,56 @@ export function SpacePortfolioApp() {
       const target = e.target as HTMLElement | null
       if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) return
       if (e.key === 'm' || e.key === 'M') {
-        psxAudio.playConfirm()
         setMemoryCardOpen((v) => !v)
-      } else if (e.key === ' ') {
-        e.preventDefault()
-        triggerEmote()
       }
     }
 
     window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('wheel', onWheel, { passive: true })
     window.addEventListener('keydown', onKeyDown)
 
     return () => {
       if (rafThrottle) cancelAnimationFrame(rafThrottle)
-      if (hintTimer) clearTimeout(hintTimer)
       if (voiceDebounce) clearTimeout(voiceDebounce)
       window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('wheel', onWheel)
       window.removeEventListener('keydown', onKeyDown)
     }
-  }, [markSectorChange, triggerEmote])
-
-  const handleStartMission = useCallback(() => {
-    if (!psxAudio.isUnlocked()) {
-      psxAudio.unlockAndStart('earth-launchpad', languageRef.current)
-      psxAudio.playBootChime()
-      triggerEmote('wave')
-    } else {
-      psxAudio.playThruster()
-      triggerEmote('boost')
-      scrollToSector('stratosphere-origin')
-    }
-  }, [scrollToSector, triggerEmote])
-
-  const handleStepSector = useCallback(
-    (direction: 'up' | 'down') => {
-      psxAudio.unlockAndStart()
-      const idx = MISSION_SECTORS.findIndex((s) => s.id === activeSectorId)
-      if (idx === -1) return
-      const nextIdx =
-        direction === 'up'
-          ? Math.max(0, idx - 1)
-          : Math.min(MISSION_SECTORS.length - 1, idx + 1)
-      if (nextIdx !== idx) {
-        psxAudio.playThruster()
-        if (direction === 'up') triggerEmote('boost')
-        scrollToSector(MISSION_SECTORS[nextIdx].id)
-      } else {
-        psxAudio.playCursor()
-      }
-    },
-    [activeSectorId, scrollToSector, triggerEmote],
-  )
+  }, [markSectorChange])
 
   return (
-    <div
-      className={`relative min-h-screen bg-[#090315] text-[#f4efff] transition-opacity duration-300 ${
-        readyAtBase ? 'opacity-100' : 'opacity-0'
-      }`}
-    >
-      {/* Full-Screen PlayStation 1 Low-Poly 3D Cosmic World (PSX resolution always active) */}
+    <div className='relative min-h-screen bg-[#05070c] text-[#f8fafc]'>
+      {/* Full-Screen HD Studio 3D Space Ascent & Sculpted Low-Poly Astronaut Pedro */}
       <SpaceScene3D
         progressRef={progressRef}
         velocityRef={velocityRef}
         speakingRef={speakingRef}
-        retroRes={true}
+        retroRes={retroMode}
         emoteSignal={emoteSignal}
       />
 
-      {/* Clickable Right-Stage Hotzone to Trigger Astronaut Pedro Emote Animations! */}
+      {/* Subtle Left Editorial Readability Gradient (keeps typography razor-sharp over deep space) */}
+      <div
+        aria-hidden='true'
+        className='pointer-events-none fixed inset-0 z-[2] bg-gradient-to-r from-[#05070c]/80 via-[#05070c]/35 to-transparent'
+      />
+
+      {/* Clickable Right-Stage Hotzone on Desktop to Interact with Astronaut Pedro */}
       <button
         type='button'
         onClick={() => triggerEmote()}
-        aria-label='Animate Astronaut Pedro'
-        title={language === 'en' ? 'Click Astronaut Pedro to animate!' : 'Clique no Astronauta Pedro para animar!'}
-        className='fixed bottom-28 right-12 top-8 z-[5] hidden w-[44vw] cursor-pointer bg-transparent lg:block'
+        aria-label={language === 'en' ? 'Animate Astronaut Pedro' : 'Animar Astronauta Pedro'}
+        title={language === 'en' ? 'Click Astronaut Pedro to interact' : 'Clique no Astronauta Pedro para interagir'}
+        className='fixed bottom-20 right-12 top-16 z-[5] hidden w-[36vw] cursor-pointer bg-transparent lg:block'
       />
 
-      {/* Authentic 1996 CRT Tube TV ("TV de Tubo") Filter Overlay (always active) */}
-      <div
-        aria-hidden='true'
-        className='psx-crt-flicker pointer-events-none fixed inset-0 z-20 overflow-hidden'
-      >
-        <div className='psx-crt-scanlines absolute inset-0 opacity-75' />
-        <div className='psx-crt-beam absolute left-0 right-0' />
-        <div className='psx-crt-tube-frame absolute inset-0' />
-      </div>
+      {/* Optional Retro PS1 CRT Filter (OFF by default — enabled via discreet footer toggle) */}
+      {retroMode && (
+        <div aria-hidden='true' className='pointer-events-none fixed inset-0 z-20 overflow-hidden'>
+          <div className='psx-crt-scanlines absolute inset-0 opacity-65' />
+          <div className='psx-crt-tube-frame absolute inset-0' />
+        </div>
+      )}
 
-      {/* Vertical Altitude Radar (Desktop) + Iconic PS1 Radio Dialogue Box */}
+      {/* Minimal Apple-Style Navbar + Subtle Orbital Rail + Optional Guided Audio Player */}
       <PsxHud
         language={language}
         onToggleLanguage={toggleLanguage}
@@ -294,40 +213,41 @@ export function SpacePortfolioApp() {
         activeSectorId={activeSectorId}
         visitedSectors={visitedSectors}
         speaking={speaking}
-        audioUnlocked={audioUnlocked}
+        tourActive={tourActive}
+        retroMode={retroMode}
+        onToggleTour={handleToggleTour}
         onReplayVoice={() => {
-          if (!psxAudio.isUnlocked()) {
-            psxAudio.unlockAndStart(activeSectorId, languageRef.current)
-          } else {
-            psxAudio.playRadioVoice(activeSectorId, true, languageRef.current)
-          }
+          psxAudio.setMuted(false)
+          psxAudio.playRadioVoice(activeSectorId, true, languageRef.current)
           triggerEmote('wave')
         }}
-        onJumpToSector={(id) => scrollToSector(id)}
-        onStepSector={handleStepSector}
-        scrollHintVisible={scrollHintVisible}
+        onCloseTour={handleCloseTour}
+        onOpenFullCv={() => setMemoryCardOpen(true)}
+        onJumpToSector={scrollToSector}
       />
 
-      {/* Minimal Uncluttered Vertical Waypoints (Moon at top -> Earth at bottom) */}
+      {/* Clean, Outcome-Driven Spatial Editorial Sections (Earth -> Moon) */}
       <main id='main-content'>
         <MissionOverlay
           language={language}
           t={translations}
-          audioUnlocked={audioUnlocked}
-          onStartMission={handleStartMission}
-          onJumpToSector={(id) => scrollToSector(id)}
+          tourActive={tourActive}
+          retroMode={retroMode}
+          onToggleTour={handleToggleTour}
+          onToggleRetroMode={() => setRetroMode((v) => !v)}
+          onJumpToSector={scrollToSector}
           onOpenFullCv={() => setMemoryCardOpen(true)}
         />
       </main>
 
-      {/* On-Demand PS1 Memory Card & Full CV Modal */}
+      {/* Clean Structured Full Resume Modal */}
       <MemoryCardModal
         open={memoryCardOpen}
         language={language}
         translations={translations}
         visitedSectors={visitedSectors}
         activeSectorId={activeSectorId}
-        onJumpTo={(id) => scrollToSector(id)}
+        onJumpTo={scrollToSector}
         onClose={() => setMemoryCardOpen(false)}
       />
     </div>

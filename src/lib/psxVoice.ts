@@ -4,36 +4,32 @@ import type { Language } from '@/types/portfolio'
 
 export const PEDRO_RADIO_SCRIPTS: Record<string, { pt: string; en: string }> = {
   'earth-launchpad': {
-    pt: 'Oi! Eu sou o Astronauta Pedro, desenvolvedor mobile, e esse aqui é o meu perfil espacial. Role para cima para decolar comigo da Terra até o topo da Lua e conhecer a minha trajetória.',
-    en: 'Hi! I am Astronaut Pedro, a mobile developer, and this is my space profile. Scroll UP to launch with me from Earth to the top of the Moon and explore my journey.',
-  },
-  'stratosphere-origin': {
-    pt: 'Atravessando a estratosfera! Tudo começou na PUC Goiás, em Análise e Desenvolvimento de Sistemas, onde conquistei o 1º lugar no I HACKA PUC — dando origem ao aplicativo PetWiz.',
-    en: 'Crossing the stratosphere! It all began at PUC Goiás in Systems Analysis & Development, where I won 1st place at I HACKA PUC — sparking the PetWiz mobile app.',
-  },
-  'orbit-stack': {
-    pt: 'Órbita baixa atingida! Aqui flutuam as tecnologias que uso no dia a dia: Flutter e Dart desde 2022, Clean Architecture, Server-Driven UI, testes Golden, Swift, Kotlin e publicação nas lojas.',
-    en: 'Low orbit reached! Orbiting around us is my daily tech arsenal: Flutter & Dart since 2022, Clean Architecture, Server-Driven UI, Golden Tests, Swift, Kotlin, and app store releases.',
+    pt: 'Olá, eu sou o Pedro Henrique, engenheiro mobile. Projeto Design Systems white-label e arquiteturas Server-Driven UI para mais de 15 segmentos do Grupo XP, e levo produtos próprios a mais de 50 mil downloads.',
+    en: 'Hi, I am Pedro Henrique, a mobile engineer. I architect white-label Design Systems and Server-Driven UI across 15+ Grupo XP verticals, and ship independent mobile products past 50,000 downloads.',
   },
   'career-belt': {
-    pt: 'Subindo pelo cinturão da minha carreira: passei pela Ubistart, Megaleios e Sankhya no projeto BIA 2.0. Hoje atuo na Avanade para o Grupo XP, evoluindo um Design System white-label para 15+ segmentos e soluções antifraude.',
-    en: 'Climbing my career belt: from Ubistart, Megaleios, and Sankhya (BIA 2.0) to Avanade for Grupo XP Inc., evolving a white-label Design System for 15+ industries and anti-fraud solutions.',
+    pt: 'Na Avanade para o Grupo XP, escalo componentes white-label, Server-Driven UI, Golden Tests e integrações antifraude. Antes disso, conduzi entregas no BIA 2.0 da Sankhya, apps iOS nativos em Swift e modernizações na Megaleios e Ubistart.',
+    en: 'At Avanade for Grupo XP, I scale white-label Design System components, Server-Driven UI, Golden Tests, and anti-fraud layers. Previously, I delivered core features for Sankhya BIA 2.0, native Swift iOS apps, and modular Flutter systems.',
   },
   'nebula-projects': {
-    pt: 'Entramos na nebulosa dos meus projetos autorais! O Kiwi Manga, com mais de 50 mil downloads na Google Play, o Wealt para finanças pessoais, e o DojoFlow, projeto open source no GitHub.',
-    en: 'Entering the nebula of my independent apps! Kiwi Manga with 50K+ downloads on Google Play, Wealt for personal finance, and DojoFlow open-source on GitHub.',
+    pt: 'Em produtos autorais, idealizei e publiquei o Kiwi Manga, que ultrapassou 50 mil downloads orgânicos na Google Play, desenvolvo o app de finanças Wealt e mantenho o DojoFlow em código aberto no GitHub.',
+    en: 'On the product side, I architected and launched Kiwi Manga past 50,000 organic Google Play downloads, continue evolving the Wealt personal finance app, and maintain DojoFlow open-source on GitHub.',
+  },
+  'orbit-stack': {
+    pt: 'Minha engenharia combina Flutter, Dart, Swift e Kotlin com Clean Architecture, SDUI, testes automatizados de widget e Golden, observabilidade com Dynatrace e esteiras completas até a App Store e Google Play.',
+    en: 'My engineering practice combines Flutter, Dart, Swift, and Kotlin with Clean Architecture, Server-Driven UI, automated Widget and Golden testing, Dynatrace observability, and full App Store and Google Play delivery.',
   },
   'lunar-codec': {
-    pt: 'Sinal de rádio detectado em órbita lunar! Ao longo dessa jornada, trabalhei com gestores, professores e engenheiros incríveis que deixaram recomendações sobre nossa colaboração.',
-    en: 'Radio signal detected in lunar orbit! Along this mission I worked with awesome managers, professors, and engineers who shared recommendations about our teamwork.',
+    pt: 'Ao longo da trajetória, recebi recomendações diretas de gestores de projeto, engenheiros e professores, além da formação na PUC Goiás e do primeiro lugar no I HACKA PUC.',
+    en: 'Along the way, I have earned direct endorsements from project managers, engineers, and faculty, backed by my Systems Analysis degree at PUC Goiás and a first-place hackathon win.',
   },
   'moon-contact': {
-    pt: 'Pouso lunar concluído! Chegamos ao topo da Lua. Foi um prazer conhecer você nessa viagem. Se deseja saber mais sobre mim ou conversar sobre um novo desafio, acesse meu LinkedIn logo aqui!',
-    en: 'Lunar landing complete! We reached the top of the Moon. It was a pleasure meeting you on this journey. Want to know more? Visit my LinkedIn right here!',
+    pt: 'Chegamos ao topo da Lua. Se você busca um engenheiro mobile focado em escala, qualidade e resultado de produto, vamos conversar pelo LinkedIn ou e-mail logo aqui.',
+    en: 'We reached the Lunar Summit. If you are looking for a mobile engineer focused on scale, architecture, and product outcomes, let us connect via LinkedIn or email right here.',
   },
 }
 
-const VOICE_CACHE_VERSION = 'v4'
+const VOICE_CACHE_VERSION = 'v5'
 
 export function getVoiceTrackUrl(sectorId: string, language: Language): string {
   const langDir = language === 'en' ? 'en' : 'pt'
@@ -47,12 +43,10 @@ export interface VoicePlaybackCallbacks {
 }
 
 /**
- * Modular Bilingual Space-Radio Voice Module:
- * - Plays pre-rendered free neural PT-BR and EN-US narration tracks (/audio/pt|en/<sector>.mp3)
- * - Routes audio through a warm Web Audio broadcast chain (high-pass + presence EQ + gentle
- *   helmet air roll-off + smooth dynamics compressor) so voice stays crisp and natural on both
- *   mobile speakers and desktop headphones
- * - Falls back gracefully to Web Speech API if an MP3 cannot be loaded
+ * Optional Guided Audio Tour Voice Module:
+ * - Off by default; triggered explicitly when the visitor opts into the guided audio tour
+ * - Routes pre-rendered PT-BR / EN-US neural tracks through warm broadcast EQ + compression
+ * - Supports clean one-click Play / Pause / Stop (never requires holding down)
  */
 export class PsxSpaceRadioVoice {
   private audioEl: HTMLAudioElement | null = null
@@ -79,33 +73,29 @@ export class PsxSpaceRadioVoice {
       try {
         this.sourceNode = ctx.createMediaElementSource(this.audioEl)
 
-        // 1. Clean sub-bass rumble filter for phone & laptop clarity
         const highPass = ctx.createBiquadFilter()
         highPass.type = 'highpass'
-        highPass.frequency.value = 115
+        highPass.frequency.value = 110
 
-        // 2. Warm vocal presence lift (keeps voice charismatic & intelligible)
         const presence = ctx.createBiquadFilter()
         presence.type = 'peaking'
         presence.frequency.value = 2600
-        presence.Q.value = 1.05
-        presence.gain.value = 2.8
+        presence.Q.value = 1.0
+        presence.gain.value = 2.4
 
-        // 3. Subtle space-helmet top-end polish (warm, never harsh or tinny)
         const airTrim = ctx.createBiquadFilter()
         airTrim.type = 'lowpass'
-        airTrim.frequency.value = 7800
+        airTrim.frequency.value = 8400
 
-        // 4. Broadcast compressor for even volume across mobile & desktop
         const compressor = ctx.createDynamicsCompressor()
         compressor.threshold.value = -18
         compressor.knee.value = 14
-        compressor.ratio.value = 3.2
+        compressor.ratio.value = 3.0
         compressor.attack.value = 0.006
         compressor.release.value = 0.16
 
         const voiceGain = ctx.createGain()
-        voiceGain.gain.value = 1.08
+        voiceGain.gain.value = 1.06
 
         this.sourceNode.connect(highPass)
         highPass.connect(presence)
@@ -116,7 +106,7 @@ export class PsxSpaceRadioVoice {
 
         this.chainConnected = true
       } catch {
-        // Fallback: direct HTMLAudio playback if MediaElementSource cannot attach
+        // Direct playback fallback
       }
     }
 
@@ -201,7 +191,7 @@ export class PsxSpaceRadioVoice {
     ctx: AudioContext | null,
     destination: AudioNode | null,
     callbacks: VoicePlaybackCallbacks,
-    delayMs = 150,
+    delayMs = 120,
   ): void {
     if (typeof window === 'undefined') return
     this.stop()

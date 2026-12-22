@@ -11,89 +11,82 @@ export interface SectorMeta {
   altitudeLabel: string
   titlePt: string
   titleEn: string
+  navPt: string
+  navEn: string
   subtitlePt: string
   subtitleEn: string
-  icon: string
-  accent: string
 }
 
+/**
+ * Top-to-bottom natural scroll order (0 = Earth Launchpad -> 1 = Moon Summit),
+ * ordered for recruiters: Impact & Experience first, Education as supporting foundation.
+ */
 export const MISSION_SECTORS: SectorMeta[] = [
   {
-    id: 'moon-contact',
-    code: 'BLK-07',
-    altitudeLabel: '384,400 KM',
-    titlePt: 'Topo da Lua · Contato',
-    titleEn: 'Moon Summit · Contact',
-    subtitlePt: 'Pouso final e LinkedIn',
-    subtitleEn: 'Lunar landing & LinkedIn',
-    icon: '🌕',
-    accent: 'border-[#f58b28] text-[#ffbe76]',
-  },
-  {
-    id: 'lunar-codec',
-    code: 'BLK-06',
-    altitudeLabel: '320,000 KM',
-    titlePt: 'Órbita Lunar · Codec',
-    titleEn: 'Lunar Orbit · Codec',
-    subtitlePt: '5 recomendações da tripulação',
-    subtitleEn: '5 crew endorsements',
-    icon: '📡',
-    accent: 'border-[#a78bfa] text-[#ddd6fe]',
-  },
-  {
-    id: 'nebula-projects',
-    code: 'BLK-05',
-    altitudeLabel: '240,000 KM',
-    titlePt: 'Nebulosa · Projetos',
-    titleEn: 'Nebula · Projects',
-    subtitlePt: 'Kiwi Manga, Wealt & DojoFlow',
-    subtitleEn: 'Kiwi Manga, Wealt & DojoFlow',
-    icon: '💿',
-    accent: 'border-[#c084fc] text-[#e9d5ff]',
+    id: 'earth-launchpad',
+    code: '01',
+    altitudeLabel: '0 KM',
+    titlePt: 'Visão Geral · Base Terra',
+    titleEn: 'Overview · Earth Base',
+    navPt: 'Início',
+    navEn: 'Overview',
+    subtitlePt: 'Posicionamento e métricas principais',
+    subtitleEn: 'Positioning & headline metrics',
   },
   {
     id: 'career-belt',
-    code: 'BLK-04',
-    altitudeLabel: '150,000 KM',
-    titlePt: 'Cinturão · Carreira',
-    titleEn: 'Career Belt · Quests',
-    subtitlePt: 'Ubistart → Sankhya → Avanade/XP',
-    subtitleEn: 'Ubistart → Sankhya → Avanade/XP',
-    icon: '🛸',
-    accent: 'border-[#818cf8] text-[#c7d2fe]',
+    code: '02',
+    altitudeLabel: '76,000 KM',
+    titlePt: 'Experiência & Impacto',
+    titleEn: 'Experience & Impact',
+    navPt: 'Experiência',
+    navEn: 'Experience',
+    subtitlePt: 'Avanade/Grupo XP · Sankhya · Megaleios · Ubistart',
+    subtitleEn: 'Avanade/Grupo XP · Sankhya · Megaleios · Ubistart',
+  },
+  {
+    id: 'nebula-projects',
+    code: '03',
+    altitudeLabel: '160,000 KM',
+    titlePt: 'Produtos & Cases',
+    titleEn: 'Products & Cases',
+    navPt: 'Projetos',
+    navEn: 'Projects',
+    subtitlePt: 'Kiwi Manga (50k+) · Wealt · DojoFlow',
+    subtitleEn: 'Kiwi Manga (50K+) · Wealt · DojoFlow',
   },
   {
     id: 'orbit-stack',
-    code: 'BLK-03',
-    altitudeLabel: '85,000 KM',
-    titlePt: 'Órbita Baixa · Stack',
-    titleEn: 'Low Orbit · Stack',
-    subtitlePt: 'Flutter, Dart, SDUI, Clean Arch',
-    subtitleEn: 'Flutter, Dart, SDUI, Clean Arch',
-    icon: '🛰️',
-    accent: 'border-[#5eead4] text-[#99f6e4]',
+    code: '04',
+    altitudeLabel: '245,000 KM',
+    titlePt: 'Arquitetura & Engenharia',
+    titleEn: 'Architecture & Stack',
+    navPt: 'Arquitetura',
+    navEn: 'Architecture',
+    subtitlePt: 'Design Systems · SDUI · Golden Tests · Nativo',
+    subtitleEn: 'Design Systems · SDUI · Golden Tests · Native',
   },
   {
-    id: 'stratosphere-origin',
-    code: 'BLK-02',
-    altitudeLabel: '35,000 KM',
-    titlePt: 'Estratosfera · Origem',
-    titleEn: 'Stratosphere · Origin',
-    subtitlePt: 'PUC Goiás · 1º Lugar Hackathon',
-    subtitleEn: 'PUC Goiás · 1st Place Hackathon',
-    icon: '🎓',
-    accent: 'border-[#fbbf24] text-[#fde68a]',
+    id: 'lunar-codec',
+    code: '05',
+    altitudeLabel: '320,000 KM',
+    titlePt: 'Recomendações & Formação',
+    titleEn: 'Endorsements & Credentials',
+    navPt: 'Recomendações',
+    navEn: 'Endorsements',
+    subtitlePt: 'Validação de líderes e formação acadêmica',
+    subtitleEn: 'Manager endorsements & credentials',
   },
   {
-    id: 'earth-launchpad',
-    code: 'BLK-01',
-    altitudeLabel: '000,000 KM',
-    titlePt: 'Base Terra · Decolagem',
-    titleEn: 'Earth Base · Launchpad',
-    subtitlePt: 'Início da missão · Astronauta Pedro',
-    subtitleEn: 'Mission start · Astronaut Pedro',
-    icon: '🌍',
-    accent: 'border-[#a78bfa] text-[#f5f3ff]',
+    id: 'moon-contact',
+    code: '06',
+    altitudeLabel: '384,400 KM',
+    titlePt: 'Topo da Lua · Contato',
+    titleEn: 'Lunar Summit · Contact',
+    navPt: 'Contato',
+    navEn: 'Contact',
+    subtitlePt: 'LinkedIn, GitHub, E-mail e WhatsApp',
+    subtitleEn: 'LinkedIn, GitHub, Email & WhatsApp',
   },
 ]
 
@@ -107,7 +100,7 @@ interface MemoryCardModalProps {
   onClose: () => void
 }
 
-type ModalTab = 'warp' | 'career' | 'projects' | 'stack' | 'recs'
+type ModalTab = 'career' | 'projects' | 'stack' | 'recs' | 'map'
 
 export function MemoryCardModal({
   open,
@@ -118,13 +111,12 @@ export function MemoryCardModal({
   onJumpTo,
   onClose,
 }: MemoryCardModalProps) {
-  const [tab, setTab] = useState<ModalTab>('warp')
+  const [tab, setTab] = useState<ModalTab>('career')
 
   useEffect(() => {
     if (!open) return
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        psxAudio.playBack()
         onClose()
       }
     }
@@ -137,63 +129,54 @@ export function MemoryCardModal({
 
   return (
     <div
-      className='fixed inset-0 z-50 flex items-center justify-center bg-[#060212]/85 p-3 backdrop-blur-sm sm:p-6'
+      className='fixed inset-0 z-50 flex items-center justify-center bg-[#03050a]/80 p-3 backdrop-blur-md sm:p-6'
       role='dialog'
       aria-modal='true'
-      aria-label='PS1 Memory Card & Full CV'
-      onClick={() => {
-        psxAudio.playBack()
-        onClose()
-      }}
+      aria-label={isEn ? 'Full Resume & Navigation' : 'Currículo Completo'}
+      onClick={onClose}
     >
       <div
-        className='psx-window max-h-[88vh] w-full max-w-3xl overflow-y-auto p-4 sm:p-6'
+        className='spatial-card max-h-[88vh] w-full max-w-3xl overflow-y-auto rounded-2xl p-5 sm:p-7'
         onClick={(e) => e.stopPropagation()}
       >
-        <div className='mb-4 flex items-center justify-between border-b-2 border-[#4c2894] pb-3'>
+        <div className='mb-5 flex items-start justify-between gap-4 border-b border-white/10 pb-4'>
           <div>
-            <p className='font-pixel text-[9px] text-[#ff9e3b]'>
-              PSX MEMORY CARD · SLOT 1 · PEDRO HENRIQUE
+            <p className='telemetry-tag text-amber-400/90'>
+              PEDRO HENRIQUE SANTOS DE BRITO · {isEn ? 'MOBILE ENGINEER' : 'ENGENHEIRO MOBILE'}
             </p>
-            <h2 className='mt-1 font-retro text-lg font-bold text-white sm:text-xl'>
-              {isEn ? 'MISSION WARP & FULL CV' : 'MAPA DE ÓRBITA & CURRÍCULO COMPLETO'}
+            <h2 className='mt-1.5 font-display text-xl font-bold tracking-tight text-white sm:text-2xl'>
+              {isEn ? 'Structured Resume' : 'Currículo Estruturado'}
             </h2>
           </div>
           <button
             type='button'
-            onClick={() => {
-              psxAudio.playBack()
-              onClose()
-            }}
-            className='psx-btn px-2.5 py-2'
+            onClick={onClose}
+            className='btn-spatial-secondary h-9 w-9 p-0'
             aria-label={isEn ? 'Close' : 'Fechar'}
           >
             <X className='h-4 w-4' />
           </button>
         </div>
 
-        {/* Tabs */}
-        <div className='mb-4 flex flex-wrap gap-1.5'>
+        {/* Clean Pill Tabs */}
+        <div className='mb-5 flex flex-wrap gap-2'>
           {(
             [
-              ['warp', isEn ? '🗺️ MAP' : '🗺️ ÓRBITAS'],
-              ['career', isEn ? '🛸 CAREER' : '🛸 CARREIRA'],
-              ['projects', isEn ? '💿 PROJECTS' : '💿 PROJETOS'],
-              ['stack', '🛰️ STACK'],
-              ['recs', isEn ? '📡 REVIEWS' : '📡 RECOMENDAÇÕES'],
+              ['career', isEn ? 'Experience' : 'Experiência'],
+              ['projects', isEn ? 'Projects' : 'Projetos'],
+              ['stack', isEn ? 'Architecture & Education' : 'Arquitetura & Formação'],
+              ['recs', isEn ? 'Endorsements' : 'Recomendações'],
+              ['map', isEn ? 'Sections' : 'Navegação'],
             ] as const
           ).map(([key, label]) => (
             <button
               key={key}
               type='button'
-              onClick={() => {
-                psxAudio.playCursor()
-                setTab(key)
-              }}
-              className={`border-2 px-2.5 py-1.5 font-pixel text-[8px] ${
+              onClick={() => setTab(key)}
+              className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
                 tab === key
-                  ? 'border-[#ff9e3b] bg-[#ff9e3b]/20 text-[#fff3d6]'
-                  : 'border-[#4a268f] bg-[#14072c] text-[#c4b5fd] hover:border-[#a78bfa]'
+                  ? 'bg-white text-[#05070c]'
+                  : 'border border-white/10 bg-white/[0.04] text-slate-300 hover:border-white/25 hover:text-white'
               }`}
             >
               {label}
@@ -201,8 +184,118 @@ export function MemoryCardModal({
           ))}
         </div>
 
-        {/* TAB: FAST-WARP MEMORY CARD */}
-        {tab === 'warp' && (
+        {tab === 'career' && (
+          <div className='space-y-4'>
+            {t.careerSection.careerItems.map((item) => (
+              <div key={item.id} className='rounded-xl border border-white/10 bg-white/[0.02] p-4'>
+                <div className='flex flex-wrap items-baseline justify-between gap-2'>
+                  <h3 className='font-display text-sm font-semibold text-white sm:text-base'>
+                    {item.company}{' '}
+                    <span className='font-normal text-slate-400'>· {item.role}</span>
+                  </h3>
+                  <span className='font-mono text-xs text-amber-400/90'>{item.period}</span>
+                </div>
+                <p className='mt-2 text-xs leading-relaxed text-slate-300 sm:text-sm'>
+                  {item.description}
+                </p>
+                <ul className='mt-3 space-y-1.5 text-xs leading-relaxed text-slate-400'>
+                  {item.highlights.map((h) => (
+                    <li key={h} className='flex gap-2'>
+                      <span className='mt-1.5 h-1 w-1 shrink-0 rounded-full bg-amber-400/80' />
+                      <span>{h}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {tab === 'projects' && (
+          <div className='space-y-4'>
+            {t.projectsSection.projectsList.map((proj) => (
+              <div key={proj.id} className='rounded-xl border border-white/10 bg-white/[0.02] p-4'>
+                <div className='flex items-start justify-between gap-3'>
+                  <div>
+                    <div className='flex flex-wrap items-center gap-2'>
+                      <h3 className='font-display text-base font-semibold text-white'>{proj.name}</h3>
+                      <span className='rounded-full border border-amber-400/30 bg-amber-400/10 px-2.5 py-0.5 font-mono text-[10px] text-amber-300'>
+                        {proj.metric}
+                      </span>
+                    </div>
+                    <p className='mt-0.5 text-xs text-slate-400'>
+                      {proj.subtitle} · {proj.period}
+                    </p>
+                  </div>
+                  <a
+                    href={proj.linkProject}
+                    target='_blank'
+                    rel='noreferrer'
+                    className='btn-spatial-secondary shrink-0 px-3 py-1.5 text-xs'
+                  >
+                    <ExternalLink className='h-3.5 w-3.5' />
+                    {isEn ? 'Open' : 'Abrir'}
+                  </a>
+                </div>
+                <p className='mt-2.5 text-xs leading-relaxed text-slate-300 sm:text-sm'>
+                  {proj.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {tab === 'stack' && (
+          <div className='space-y-4'>
+            <div className='grid grid-cols-1 gap-3 sm:grid-cols-2'>
+              {t.skillsSection.groups.map((g) => (
+                <div key={g.id} className='rounded-xl border border-white/10 bg-white/[0.02] p-4'>
+                  <p className='font-display text-xs font-semibold text-white'>{g.title}</p>
+                  <div className='mt-2.5 flex flex-wrap gap-1.5'>
+                    {g.skills.map((s) => (
+                      <span
+                        key={s}
+                        className='rounded-md border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[11px] text-slate-300'
+                      >
+                        {s}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className='rounded-xl border border-white/10 bg-white/[0.02] p-4'>
+              <p className='telemetry-tag text-amber-400/90'>
+                {t.educationSection.educationHeading} & {t.educationSection.awardHeading}
+              </p>
+              <p className='mt-1.5 font-display text-sm font-semibold text-white'>
+                {t.educationSection.degree} — {t.educationSection.institution} ({t.educationSection.educationPeriod})
+              </p>
+              <p className='mt-1 text-xs text-slate-300'>
+                {t.educationSection.awardName} · {t.educationSection.awardDescription}
+              </p>
+            </div>
+          </div>
+        )}
+
+        {tab === 'recs' && (
+          <div className='space-y-3'>
+            {t.recommendationsSection.recommendationsList.map((r) => (
+              <div key={r.id} className='rounded-xl border border-white/10 bg-white/[0.02] p-4'>
+                <p className='text-sm font-semibold text-white'>
+                  {r.name}{' '}
+                  <span className='font-normal text-slate-400'>· {r.position}</span>
+                </p>
+                <p className='mt-2 text-xs leading-relaxed text-slate-300 sm:text-sm'>
+                  “{r.quote}”
+                </p>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {tab === 'map' && (
           <div className='grid grid-cols-1 gap-2.5 sm:grid-cols-2'>
             {MISSION_SECTORS.map((sector) => {
               const visited = visitedSectors.includes(sector.id)
@@ -211,132 +304,31 @@ export function MemoryCardModal({
                 <button
                   key={sector.id}
                   type='button'
-                  onMouseEnter={() => psxAudio.playCursor()}
                   onClick={() => {
-                    psxAudio.playConfirm()
+                    if (psxAudio.isUnlocked()) psxAudio.playCursor()
                     onJumpTo(sector.id)
                     onClose()
                   }}
-                  className={`flex items-start gap-3 border-2 p-3 text-left transition ${
+                  className={`flex flex-col rounded-xl border p-3.5 text-left transition ${
                     active
-                      ? 'border-[#ff9e3b] bg-[#36166b]/90'
-                      : 'border-[#4a268f] bg-[#160830]/90 hover:border-[#a78bfa]'
+                      ? 'border-amber-400/50 bg-amber-400/10'
+                      : 'border-white/10 bg-white/[0.02] hover:border-white/25'
                   }`}
                 >
-                  <span className='flex h-9 w-9 shrink-0 items-center justify-center border-2 border-[#6d3fe8] bg-[#0d0520] text-base'>
-                    {sector.icon}
-                  </span>
-                  <div className='min-w-0 flex-1'>
-                    <div className='flex items-center justify-between gap-2'>
-                      <span className='font-pixel text-[8px] text-[#ff9e3b]'>{sector.code}</span>
-                      <span className='font-mono text-[10px] text-[#a78bfa]'>
-                        {sector.altitudeLabel}
-                      </span>
-                    </div>
-                    <p className='mt-0.5 truncate font-retro text-xs font-bold text-white'>
-                      {isEn ? sector.titleEn : sector.titlePt}
-                    </p>
-                    <p className='truncate text-[11px] text-[#c4b5fd]'>
-                      {visited ? '✓ ' : ''}
-                      {isEn ? sector.subtitleEn : sector.subtitlePt}
-                    </p>
+                  <div className='flex w-full items-center justify-between gap-2 font-mono text-[10px] text-slate-400'>
+                    <span className='text-amber-400'>{sector.code}</span>
+                    <span>{sector.altitudeLabel}</span>
                   </div>
+                  <p className='mt-1 font-display text-sm font-semibold text-white'>
+                    {isEn ? sector.titleEn : sector.titlePt}
+                  </p>
+                  <p className='mt-0.5 text-xs text-slate-400'>
+                    {visited ? '✓ ' : ''}
+                    {isEn ? sector.subtitleEn : sector.subtitlePt}
+                  </p>
                 </button>
               )
             })}
-          </div>
-        )}
-
-        {/* TAB: FULL CAREER */}
-        {tab === 'career' && (
-          <div className='space-y-3'>
-            {t.careerSection.careerItems.map((item) => (
-              <div key={item.id} className='border-2 border-[#4e2899] bg-[#120628] p-3.5'>
-                <div className='flex flex-wrap items-center justify-between gap-2'>
-                  <h3 className='font-retro text-sm font-bold text-white'>
-                    {item.company} · <span className='text-[#ffbe76]'>{item.role}</span>
-                  </h3>
-                  <span className='font-mono text-[11px] text-[#5eead4]'>{item.period}</span>
-                </div>
-                <p className='mt-1.5 text-xs text-[#e5dcff]'>{item.description}</p>
-                <ul className='mt-2 space-y-1 text-xs text-[#c4b5fd]'>
-                  {item.highlights.map((h) => (
-                    <li key={h}>▸ {h}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        )}
-
-        {/* TAB: PROJECTS */}
-        {tab === 'projects' && (
-          <div className='space-y-3'>
-            {t.projectsSection.projectsList.map((proj) => (
-              <div key={proj.id} className='border-2 border-[#4e2899] bg-[#120628] p-3.5'>
-                <div className='flex items-center justify-between gap-2'>
-                  <div>
-                    <h3 className='font-retro text-sm font-bold text-white'>{proj.name}</h3>
-                    <p className='text-[11px] text-[#ffbe76]'>
-                      {proj.subtitle} · {proj.metric} · {proj.period}
-                    </p>
-                  </div>
-                  <a
-                    href={proj.linkProject}
-                    target='_blank'
-                    rel='noreferrer'
-                    className='psx-btn-amber px-2.5 py-1.5 font-pixel text-[8px]'
-                  >
-                    <ExternalLink className='h-3 w-3' />
-                    {isEn ? 'OPEN' : 'ABRIR'}
-                  </a>
-                </div>
-                <p className='mt-2 text-xs text-[#e5dcff]'>{proj.description}</p>
-              </div>
-            ))}
-          </div>
-        )}
-
-        {/* TAB: STACK & EDUCATION */}
-        {tab === 'stack' && (
-          <div className='space-y-3'>
-            <div className='border-2 border-[#f58b28] bg-[#210d3d] p-3.5'>
-              <p className='font-pixel text-[8px] text-[#ffbe76]'>
-                🎓 {t.educationSection.educationHeading.toUpperCase()} & 🏆 {t.educationSection.awardName}
-              </p>
-              <p className='mt-1 font-retro text-xs font-bold text-white'>
-                {t.educationSection.degree} — {t.educationSection.institution} ({t.educationSection.educationPeriod})
-              </p>
-              <p className='mt-1 text-xs text-[#e5dcff]'>{t.educationSection.awardDescription}</p>
-            </div>
-            <div className='grid grid-cols-1 gap-2.5 sm:grid-cols-2'>
-              {t.skillsSection.groups.map((g) => (
-                <div key={g.id} className='border-2 border-[#4e2899] bg-[#120628] p-3'>
-                  <p className='font-pixel text-[8px] text-[#ff9e3b]'>{g.title.toUpperCase()}</p>
-                  <div className='mt-2 flex flex-wrap gap-1'>
-                    {g.skills.map((s) => (
-                      <span key={s} className='bg-[#24104b] px-2 py-0.5 text-[11px] text-[#f4efff]'>
-                        {s}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* TAB: RECOMMENDATIONS */}
-        {tab === 'recs' && (
-          <div className='space-y-3'>
-            {t.recommendationsSection.recommendationsList.map((r) => (
-              <div key={r.id} className='border-2 border-[#4e2899] bg-[#120628] p-3.5'>
-                <p className='font-retro text-xs font-bold text-[#ffbe76]'>
-                  {r.name} <span className='font-mono font-normal text-[#a78bfa]'>· {r.position}</span>
-                </p>
-                <p className='mt-1.5 text-xs leading-relaxed text-[#ede6ff]'>“{r.quote}”</p>
-              </div>
-            ))}
           </div>
         )}
       </div>

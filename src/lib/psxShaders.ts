@@ -7,7 +7,7 @@ import * as THREE from 'three'
  */
 export function createPS1Material(
   params: THREE.MeshLambertMaterialParameters,
-  snapResolution: [number, number] = [170, 128],
+  snapResolution: [number, number] = [2048, 2048],
 ): THREE.MeshLambertMaterial {
   const mat = new THREE.MeshLambertMaterial({
     flatShading: true,
@@ -72,7 +72,7 @@ export function createPS1Material(
  */
 export function createPS1AnimeMaterial(
   params: THREE.MeshLambertMaterialParameters,
-  snapResolution: [number, number] = [200, 150],
+  snapResolution: [number, number] = [2048, 2048],
 ): THREE.MeshLambertMaterial {
   const mat = new THREE.MeshLambertMaterial({
     flatShading: true,
@@ -135,9 +135,9 @@ export function createPS1AnimeMaterial(
  * Classic stylized low-poly PS1 anime inverted-hull ink outline (matches GTE vertex snapping).
  */
 export function createPS1OutlineMaterial(
-  color = '#120624',
-  thickness = 0.018,
-  snapResolution: [number, number] = [200, 150],
+  color = '#0B0F1A',
+  thickness = 0.015,
+  snapResolution: [number, number] = [2048, 2048],
 ): THREE.ShaderMaterial {
   return new THREE.ShaderMaterial({
     side: THREE.BackSide,
@@ -175,7 +175,7 @@ export function createPS1OutlineMaterial(
  * while rendering a stepped PS1 anime glass rim & specular highlight along the outer dome edge.
  */
 export function createPS1GlassBubbleMaterial(
-  snapResolution: [number, number] = [200, 150],
+  snapResolution: [number, number] = [2048, 2048],
 ): THREE.ShaderMaterial {
   return new THREE.ShaderMaterial({
     transparent: true,

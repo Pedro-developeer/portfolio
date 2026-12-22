@@ -411,9 +411,9 @@ export function buildAstronautPedro(track: TrackFn): AstronautPedroRig {
     new THREE.MeshBasicMaterial({ color: '#ffb03b', transparent: true, opacity: 0.96 }),
   )
 
-  const matOutlineBody = track(createPS1OutlineMaterial('#120624', 0.02))
-  const matOutlineHead = track(createPS1OutlineMaterial('#1b0d1f', 0.015))
-  const matGlassBubble = track(createPS1GlassBubbleMaterial([200, 150]))
+  const matOutlineBody = track(createPS1OutlineMaterial('#090D18', 0.016))
+  const matOutlineHead = track(createPS1OutlineMaterial('#13111C', 0.012))
+  const matGlassBubble = track(createPS1GlassBubbleMaterial([2048, 2048]))
 
   const addOutlinedMesh = (
     parent: THREE.Object3D,

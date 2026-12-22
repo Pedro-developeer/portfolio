@@ -4,295 +4,203 @@
 
 @layer base {
   :root {
-    --psx-void: #090315;
-    --psx-deep: #14082c;
-    --psx-violet: #7c3aed;
-    --psx-lavender: #c4b5fd;
-    --psx-amber: #f58b28;
-    --psx-cream: #d1c7a6;
-    --psx-crimson: #c94534;
+    --space-obsidian: #05070c;
+    --space-surface: rgba(13, 18, 30, 0.72);
+    --space-border: rgba(255, 255, 255, 0.09);
+    --space-amber: #f59e0b;
+    --space-indigo: #818cf8;
   }
 
   html {
-    background-color: #090315;
-    color: #f4efff;
+    background-color: #05070c;
+    color: #f8fafc;
     color-scheme: dark;
+    scroll-behavior: smooth;
   }
 
   body {
-    background-color: #090315;
-    color: #f4efff;
+    background-color: #05070c;
+    color: #f8fafc;
     overflow-x: clip;
   }
 
   :focus-visible {
-    outline: 2px solid #ff9e3b;
+    outline: 2px solid #f59e0b;
     outline-offset: 2px;
   }
 }
 
-/* Chunky PS1 Canvas Upscaling */
-.psx-canvas {
+/* Optional retro pixelated upscaling when Easter Egg Retro mode is toggled */
+.psx-canvas-retro {
   image-rendering: pixelated;
   image-rendering: crisp-edges;
 }
 
-/* ========================================================================= */
-/* AUTHENTIC 1996 CRT TUBE TV ("TV DE TUBO") EFFECT                          */
-/* ========================================================================= */
-
-/* Horizontal CRT raster scanlines + subtle RGB phosphor aperture grille */
+/* Optional subtle CRT overlay (OFF by default — enabled only via footer Retro toggle) */
 .psx-crt-scanlines {
-  background:
-    repeating-linear-gradient(
-      0deg,
-      rgba(5, 1, 14, 0.42) 0px,
-      rgba(5, 1, 14, 0.42) 1px,
-      transparent 1px,
-      transparent 3px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      rgba(255, 45, 95, 0.045) 0px,
-      rgba(255, 45, 95, 0.045) 1px,
-      rgba(55, 255, 140, 0.035) 1px,
-      rgba(55, 255, 140, 0.035) 2px,
-      rgba(75, 130, 255, 0.05) 2px,
-      rgba(75, 130, 255, 0.05) 3px
-    );
-}
-
-/* Curved CRT Tube Glass Vignette + Bezel Shadow + Top-Left Tube Glare */
-.psx-crt-tube-frame {
-  box-shadow:
-    inset 0 0 95px rgba(3, 0, 10, 0.88),
-    inset 0 0 28px rgba(10, 2, 28, 0.92),
-    inset 0 0 0 6px rgba(16, 8, 34, 0.72);
-  background:
-    radial-gradient(
-      ellipse at 50% 50%,
-      transparent 56%,
-      rgba(9, 2, 22, 0.36) 80%,
-      rgba(4, 1, 12, 0.86) 100%
-    ),
-    radial-gradient(
-      ellipse at 18% 12%,
-      rgba(224, 205, 255, 0.07) 0%,
-      transparent 42%
-    );
-}
-
-/* Moving CRT vertical refresh beam */
-@keyframes psx-crt-sweep {
-  0% {
-    transform: translateY(-18vh);
-  }
-  100% {
-    transform: translateY(112vh);
-  }
-}
-
-.psx-crt-beam {
-  height: 14vh;
-  background: linear-gradient(
-    180deg,
-    transparent 0%,
-    rgba(196, 181, 253, 0.06) 45%,
-    rgba(255, 175, 82, 0.05) 55%,
-    transparent 100%
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(5, 7, 12, 0.34) 0px,
+    rgba(5, 7, 12, 0.34) 1px,
+    transparent 1px,
+    transparent 3px
   );
-  animation: psx-crt-sweep 7.5s linear infinite;
 }
 
-/* Subtle CRT tube flicker */
-@keyframes psx-crt-flicker {
-  0%, 100% {
-    opacity: 0.985;
-  }
-  50% {
-    opacity: 1;
-  }
-  52% {
-    opacity: 0.965;
-  }
-}
-
-.psx-crt-flicker {
-  animation: psx-crt-flicker 0.14s infinite;
-}
-
-/* Subtle RGB Chromatic Aberration for CRT retro typography */
-.psx-rgb-text {
-  text-shadow:
-    -1.5px 0 rgba(255, 56, 120, 0.6),
-    1.5px 0 rgba(70, 225, 255, 0.6),
-    0 2px 14px rgba(124, 58, 237, 0.55);
+.psx-crt-tube-frame {
+  box-shadow: inset 0 0 90px rgba(2, 4, 10, 0.75);
 }
 
 @layer components {
-  /* Classic PS1 RPG Radio Dialogue Box (Translucent Cosmic Purple) */
-  .psx-dialogue-box {
-    position: relative;
-    background: linear-gradient(180deg, rgba(26, 11, 58, 0.88) 0%, rgba(11, 4, 28, 0.94) 100%);
-    border: 2px solid #a78bfa;
+  /* Apple-inspired Spatial Glass Surface */
+  .spatial-card {
+    background: linear-gradient(
+      180deg,
+      rgba(17, 23, 38, 0.74) 0%,
+      rgba(10, 14, 24, 0.84) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.09);
     box-shadow:
-      inset 0 0 0 2px #261252,
-      inset 2px 2px 0 2px rgba(196, 181, 253, 0.28),
-      inset -2px -2px 0 2px rgba(6, 2, 16, 0.88),
-      0 6px 0 rgba(5, 1, 14, 0.85),
-      0 0 28px rgba(124, 58, 237, 0.32);
-    backdrop-filter: blur(6px);
+      inset 0 1px 0 rgba(255, 255, 255, 0.07),
+      0 20px 50px -24px rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
   }
 
-  .psx-window {
-    position: relative;
-    background: linear-gradient(180deg, rgba(28, 12, 62, 0.92) 0%, rgba(13, 5, 31, 0.96) 100%);
-    border: 2px solid #a78bfa;
-    box-shadow:
-      inset 0 0 0 2px #261252,
-      inset 2px 2px 0 2px rgba(196, 181, 253, 0.25),
-      inset -2px -2px 0 2px rgba(6, 2, 16, 0.85),
-      0 8px 0 rgba(6, 2, 16, 0.88),
-      0 0 32px rgba(124, 58, 237, 0.28);
-    backdrop-filter: blur(8px);
+  .spatial-card-hover {
+    transition:
+      border-color 200ms ease,
+      transform 200ms ease,
+      background-color 200ms ease;
   }
 
-  /* PS1 Beveled Buttons */
-  .psx-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.45rem;
-    border: 2px solid #a78bfa;
-    background: linear-gradient(180deg, rgba(59, 29, 122, 0.92) 0%, rgba(28, 11, 64, 0.94) 100%);
-    color: #f5f3ff;
-    box-shadow:
-      inset 2px 2px 0 rgba(221, 214, 254, 0.32),
-      inset -2px -2px 0 rgba(10, 4, 24, 0.82),
-      0 3px 0 #090315;
-    transition: transform 80ms steps(2), filter 120ms ease;
+  .spatial-card-hover:hover {
+    border-color: rgba(255, 255, 255, 0.19);
+    background: linear-gradient(
+      180deg,
+      rgba(22, 30, 48, 0.82) 0%,
+      rgba(12, 17, 29, 0.9) 100%
+    );
   }
 
-  .psx-btn:hover {
-    filter: brightness(1.16);
-    border-color: #ddd6fe;
-  }
-
-  .psx-btn:active {
-    transform: translateY(2px);
-    box-shadow:
-      inset 2px 2px 0 rgba(10, 4, 24, 0.8),
-      0 1px 0 #090315;
-  }
-
-  .psx-btn-amber {
+  /* Editorial Primary Button (Apple-inspired crisp pill) */
+  .btn-spatial-primary {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    border: 2px solid #ffb057;
-    background: linear-gradient(180deg, #e5751c 0%, #9b3d13 100%);
-    color: #fff8eb;
-    box-shadow:
-      inset 2px 2px 0 rgba(255, 224, 178, 0.45),
-      inset -2px -2px 0 rgba(56, 17, 7, 0.85),
-      0 4px 0 #090315,
-      0 0 24px rgba(245, 139, 40, 0.42);
-    transition: transform 80ms steps(2), filter 120ms ease;
+    border-radius: 9999px;
+    background: #f8fafc;
+    color: #05070c;
+    font-weight: 600;
+    transition:
+      transform 150ms ease,
+      background-color 150ms ease,
+      box-shadow 150ms ease;
+    box-shadow: 0 8px 24px -8px rgba(248, 250, 252, 0.35);
   }
 
-  .psx-btn-amber:hover {
-    filter: brightness(1.14);
+  .btn-spatial-primary:hover {
+    background: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 12px 28px -8px rgba(248, 250, 252, 0.48);
   }
 
-  .psx-btn-amber:active {
-    transform: translateY(3px);
-    box-shadow:
-      inset 2px 2px 0 rgba(56, 17, 7, 0.85),
-      0 1px 0 #090315;
+  .btn-spatial-primary:active {
+    transform: translateY(0);
+  }
+
+  /* Editorial Secondary Glass Pill Button */
+  .btn-spatial-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.05);
+    color: #f1f5f9;
+    font-weight: 500;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition:
+      border-color 150ms ease,
+      background-color 150ms ease,
+      transform 150ms ease;
+  }
+
+  .btn-spatial-secondary:hover {
+    border-color: rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-1px);
+  }
+
+  .btn-spatial-secondary:active {
+    transform: translateY(0);
+  }
+
+  /* Subtle Orbital Telemetry Tag */
+  .telemetry-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #94a3b8;
   }
 }
 
-/* Radio Equalizer Bars Animation */
-@keyframes psx-eq {
-  0%, 100% {
-    transform: scaleY(0.25);
+/* Smooth Audio Equalizer Bars */
+@keyframes spatial-eq {
+  0%,
+  100% {
+    transform: scaleY(0.28);
   }
   50% {
     transform: scaleY(1);
   }
 }
 
-.animate-psx-eq-1 {
-  animation: psx-eq 0.48s steps(4) infinite;
+.animate-eq-1 {
+  animation: spatial-eq 0.52s ease-in-out infinite;
 }
-.animate-psx-eq-2 {
-  animation: psx-eq 0.36s steps(4) 0.12s infinite;
+.animate-eq-2 {
+  animation: spatial-eq 0.4s ease-in-out 0.12s infinite;
 }
-.animate-psx-eq-3 {
-  animation: psx-eq 0.54s steps(4) 0.24s infinite;
+.animate-eq-3 {
+  animation: spatial-eq 0.58s ease-in-out 0.24s infinite;
 }
-.animate-psx-eq-4 {
-  animation: psx-eq 0.42s steps(4) 0.08s infinite;
-}
-
-@keyframes psx-blink {
-  0%, 49% {
-    opacity: 1;
-  }
-  50%, 100% {
-    opacity: 0;
-  }
-}
-
-@keyframes psx-float-step {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
-}
-
-@keyframes psx-pulse-glow {
-  0%, 100% {
-    box-shadow: 0 0 14px rgba(245, 139, 40, 0.38), 0 4px 0 #090315;
-  }
-  50% {
-    box-shadow: 0 0 32px rgba(245, 139, 40, 0.78), 0 4px 0 #090315;
-  }
-}
-
-.animate-psx-blink {
-  animation: psx-blink 1s steps(1) infinite;
-}
-
-.animate-psx-float {
-  animation: psx-float-step 2s steps(6) infinite;
-}
-
-.animate-psx-pulse {
-  animation: psx-pulse-glow 1.8s ease-in-out infinite;
+.animate-eq-4 {
+  animation: spatial-eq 0.45s ease-in-out 0.08s infinite;
 }
 
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0b0419;
+  background: #05070c;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #a855f7 0%, #6d28d9 55%, #f58b28 100%);
+  background: rgba(148, 163, 184, 0.32);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(248, 250, 252, 0.5);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-psx-blink,
-  .animate-psx-float,
-  .animate-psx-pulse,
-  .psx-crt-beam,
-  .psx-crt-flicker {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-eq-1,
+  .animate-eq-2,
+  .animate-eq-3,
+  .animate-eq-4 {
     animation: none;
   }
 }

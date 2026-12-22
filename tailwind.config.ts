@@ -9,29 +9,27 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        pixel: ['"Press Start 2P"', 'ui-monospace', 'monospace'],
-        retro: ['"Silkscreen"', 'ui-monospace', 'monospace'],
+        sans: ['"Inter"', '"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
+        display: ['"Plus Jakarta Sans"', '"Inter"', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
-        sans: ['"JetBrains Mono"', 'system-ui', 'sans-serif'],
+        pixel: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+        retro: ['"Plus Jakarta Sans"', '"Inter"', 'system-ui', 'sans-serif'],
       },
       colors: {
-        psx: {
-          void: '#0b0419',
-          deep: '#14082c',
-          panel: '#1a0c3a',
-          violet: '#7c3aed',
-          lavender: '#c4b5fd',
-          amber: '#f58b28',
-          visor: '#ff9e3b',
-          cream: '#cfc6a4',
-          crimson: '#c94534',
-          mint: '#5eead4',
+        space: {
+          obsidian: '#05070C',
+          deep: '#0A0E17',
+          surface: '#0F1524',
+          titanium: '#94A3B8',
+          amber: '#F59E0B',
+          gold: '#FBBF24',
+          indigo: '#818CF8',
         },
         primary: {
-          100: '#8b5cf6',
+          100: '#818CF8',
         },
         secondary: {
-          100: '#f58b28',
+          100: '#F59E0B',
         },
       },
       screens: {
