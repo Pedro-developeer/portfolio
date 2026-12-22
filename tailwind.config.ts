@@ -9,25 +9,35 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
-        mono: ['var(--font-mono)', 'ui-monospace', 'SFMono-Regular', 'monospace'],
-      },
-      backgroundImage: {
-        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-        'gradient-conic': 'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
+        pixel: ['"Press Start 2P"', 'ui-monospace', 'monospace'],
+        retro: ['"Silkscreen"', 'ui-monospace', 'monospace'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        sans: ['"JetBrains Mono"', 'system-ui', 'sans-serif'],
       },
       colors: {
+        psx: {
+          void: '#0b0419',
+          deep: '#14082c',
+          panel: '#1a0c3a',
+          violet: '#7c3aed',
+          lavender: '#c4b5fd',
+          amber: '#f58b28',
+          visor: '#ff9e3b',
+          cream: '#cfc6a4',
+          crimson: '#c94534',
+          mint: '#5eead4',
+        },
         primary: {
-          100: '#7A87FB',
+          100: '#8b5cf6',
         },
         secondary: {
-          100: '#FFD49C',
+          100: '#f58b28',
         },
       },
       screens: {
         mini: '389px',
         mobile: '540px',
-        lg: '1116px',
+        lg: '1080px',
       },
     },
   },

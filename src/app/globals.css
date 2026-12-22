@@ -4,142 +4,295 @@
 
 @layer base {
   :root {
-    --bg-canvas: #f2f2f4;
-    --bg-surface: #ffffff;
-    --bg-dark: #0e0e12;
-    --bg-dark-card: #1a1a20;
-    --bg-media: #e7e7eb;
-    --ink-primary: #0e0e12;
-    --ink-muted: #5d5d68;
-    --ink-dark-muted: #a1a1ab;
-    --border-light: #e2e2e7;
-    --border-dark: rgba(255, 255, 255, 0.14);
-    --brand-purple: #6d3fe8;
-    --brand-purple-light: #986dff;
+    --psx-void: #090315;
+    --psx-deep: #14082c;
+    --psx-violet: #7c3aed;
+    --psx-lavender: #c4b5fd;
+    --psx-amber: #f58b28;
+    --psx-cream: #d1c7a6;
+    --psx-crimson: #c94534;
   }
 
   html {
-    scroll-behavior: smooth;
-    background-color: #f2f2f4;
-    color: #0e0e12;
-    color-scheme: light;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    background-color: #090315;
+    color: #f4efff;
+    color-scheme: dark;
   }
 
   body {
-    background-color: #f2f2f4;
-    color: #0e0e12;
+    background-color: #090315;
+    color: #f4efff;
     overflow-x: clip;
   }
 
-  ::selection {
-    background-color: #986dff;
-    color: #ffffff;
-  }
-
   :focus-visible {
-    outline: 3px solid #6d3fe8;
+    outline: 2px solid #ff9e3b;
     outline-offset: 2px;
   }
 }
 
-/* Animated purple gradient hero inspired directly by iuricode.com */
-.iuri-hero {
-  position: relative;
-  overflow: hidden;
-  background-color: #3b0a8f;
-  background-image: linear-gradient(
-    110deg,
-    #120026 0%,
-    #3a0070 25%,
-    #5a00a6 55%,
-    #7410bb 78%,
-    #8c20ca 100%
-  );
+/* Chunky PS1 Canvas Upscaling */
+.psx-canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
 }
 
-.iuri-hero::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: linear-gradient(
-    110deg,
-    #0d0330 0%,
-    #2b0a80 30%,
-    #4c1fc0 62%,
-    #6d3fe8 100%
-  );
-  opacity: 0;
-  animation: iuri-gradient-fade 12s ease-in-out infinite alternate;
-  pointer-events: none;
+/* ========================================================================= */
+/* AUTHENTIC 1996 CRT TUBE TV ("TV DE TUBO") EFFECT                          */
+/* ========================================================================= */
+
+/* Horizontal CRT raster scanlines + subtle RGB phosphor aperture grille */
+.psx-crt-scanlines {
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(5, 1, 14, 0.42) 0px,
+      rgba(5, 1, 14, 0.42) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 45, 95, 0.045) 0px,
+      rgba(255, 45, 95, 0.045) 1px,
+      rgba(55, 255, 140, 0.035) 1px,
+      rgba(55, 255, 140, 0.035) 2px,
+      rgba(75, 130, 255, 0.05) 2px,
+      rgba(75, 130, 255, 0.05) 3px
+    );
 }
 
-.iuri-hero::after {
-  content: '';
-  position: absolute;
-  inset: -25%;
-  background: radial-gradient(
-    circle at 72% 28%,
-    rgba(152, 109, 255, 0.42) 0%,
-    rgba(109, 63, 232, 0.16) 36%,
-    transparent 65%
-  );
-  animation: iuri-gradient-drift 20s ease-in-out infinite alternate;
-  pointer-events: none;
+/* Curved CRT Tube Glass Vignette + Bezel Shadow + Top-Left Tube Glare */
+.psx-crt-tube-frame {
+  box-shadow:
+    inset 0 0 95px rgba(3, 0, 10, 0.88),
+    inset 0 0 28px rgba(10, 2, 28, 0.92),
+    inset 0 0 0 6px rgba(16, 8, 34, 0.72);
+  background:
+    radial-gradient(
+      ellipse at 50% 50%,
+      transparent 56%,
+      rgba(9, 2, 22, 0.36) 80%,
+      rgba(4, 1, 12, 0.86) 100%
+    ),
+    radial-gradient(
+      ellipse at 18% 12%,
+      rgba(224, 205, 255, 0.07) 0%,
+      transparent 42%
+    );
 }
 
-@keyframes iuri-gradient-fade {
+/* Moving CRT vertical refresh beam */
+@keyframes psx-crt-sweep {
   0% {
-    opacity: 0;
+    transform: translateY(-18vh);
   }
   100% {
+    transform: translateY(112vh);
+  }
+}
+
+.psx-crt-beam {
+  height: 14vh;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(196, 181, 253, 0.06) 45%,
+    rgba(255, 175, 82, 0.05) 55%,
+    transparent 100%
+  );
+  animation: psx-crt-sweep 7.5s linear infinite;
+}
+
+/* Subtle CRT tube flicker */
+@keyframes psx-crt-flicker {
+  0%, 100% {
+    opacity: 0.985;
+  }
+  50% {
     opacity: 1;
   }
-}
-
-@keyframes iuri-gradient-drift {
-  0% {
-    transform: translate3d(-4%, -3%, 0) scale(1);
-  }
-  100% {
-    transform: translate3d(5%, 4%, 0) scale(1.08);
+  52% {
+    opacity: 0.965;
   }
 }
 
-/* Signature animated underline link */
-.iuri-link {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
+.psx-crt-flicker {
+  animation: psx-crt-flicker 0.14s infinite;
 }
 
-.iuri-link::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -2px;
-  height: 1.5px;
-  background-color: currentColor;
-  transform: scaleX(0);
-  transform-origin: right center;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+/* Subtle RGB Chromatic Aberration for CRT retro typography */
+.psx-rgb-text {
+  text-shadow:
+    -1.5px 0 rgba(255, 56, 120, 0.6),
+    1.5px 0 rgba(70, 225, 255, 0.6),
+    0 2px 14px rgba(124, 58, 237, 0.55);
 }
 
-.iuri-link:hover::after,
-.iuri-link[data-active='true']::after {
-  transform: scaleX(1);
-  transform-origin: left center;
+@layer components {
+  /* Classic PS1 RPG Radio Dialogue Box (Translucent Cosmic Purple) */
+  .psx-dialogue-box {
+    position: relative;
+    background: linear-gradient(180deg, rgba(26, 11, 58, 0.88) 0%, rgba(11, 4, 28, 0.94) 100%);
+    border: 2px solid #a78bfa;
+    box-shadow:
+      inset 0 0 0 2px #261252,
+      inset 2px 2px 0 2px rgba(196, 181, 253, 0.28),
+      inset -2px -2px 0 2px rgba(6, 2, 16, 0.88),
+      0 6px 0 rgba(5, 1, 14, 0.85),
+      0 0 28px rgba(124, 58, 237, 0.32);
+    backdrop-filter: blur(6px);
+  }
+
+  .psx-window {
+    position: relative;
+    background: linear-gradient(180deg, rgba(28, 12, 62, 0.92) 0%, rgba(13, 5, 31, 0.96) 100%);
+    border: 2px solid #a78bfa;
+    box-shadow:
+      inset 0 0 0 2px #261252,
+      inset 2px 2px 0 2px rgba(196, 181, 253, 0.25),
+      inset -2px -2px 0 2px rgba(6, 2, 16, 0.85),
+      0 8px 0 rgba(6, 2, 16, 0.88),
+      0 0 32px rgba(124, 58, 237, 0.28);
+    backdrop-filter: blur(8px);
+  }
+
+  /* PS1 Beveled Buttons */
+  .psx-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    border: 2px solid #a78bfa;
+    background: linear-gradient(180deg, rgba(59, 29, 122, 0.92) 0%, rgba(28, 11, 64, 0.94) 100%);
+    color: #f5f3ff;
+    box-shadow:
+      inset 2px 2px 0 rgba(221, 214, 254, 0.32),
+      inset -2px -2px 0 rgba(10, 4, 24, 0.82),
+      0 3px 0 #090315;
+    transition: transform 80ms steps(2), filter 120ms ease;
+  }
+
+  .psx-btn:hover {
+    filter: brightness(1.16);
+    border-color: #ddd6fe;
+  }
+
+  .psx-btn:active {
+    transform: translateY(2px);
+    box-shadow:
+      inset 2px 2px 0 rgba(10, 4, 24, 0.8),
+      0 1px 0 #090315;
+  }
+
+  .psx-btn-amber {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 2px solid #ffb057;
+    background: linear-gradient(180deg, #e5751c 0%, #9b3d13 100%);
+    color: #fff8eb;
+    box-shadow:
+      inset 2px 2px 0 rgba(255, 224, 178, 0.45),
+      inset -2px -2px 0 rgba(56, 17, 7, 0.85),
+      0 4px 0 #090315,
+      0 0 24px rgba(245, 139, 40, 0.42);
+    transition: transform 80ms steps(2), filter 120ms ease;
+  }
+
+  .psx-btn-amber:hover {
+    filter: brightness(1.14);
+  }
+
+  .psx-btn-amber:active {
+    transform: translateY(3px);
+    box-shadow:
+      inset 2px 2px 0 rgba(56, 17, 7, 0.85),
+      0 1px 0 #090315;
+  }
+}
+
+/* Radio Equalizer Bars Animation */
+@keyframes psx-eq {
+  0%, 100% {
+    transform: scaleY(0.25);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-psx-eq-1 {
+  animation: psx-eq 0.48s steps(4) infinite;
+}
+.animate-psx-eq-2 {
+  animation: psx-eq 0.36s steps(4) 0.12s infinite;
+}
+.animate-psx-eq-3 {
+  animation: psx-eq 0.54s steps(4) 0.24s infinite;
+}
+.animate-psx-eq-4 {
+  animation: psx-eq 0.42s steps(4) 0.08s infinite;
+}
+
+@keyframes psx-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+@keyframes psx-float-step {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes psx-pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 14px rgba(245, 139, 40, 0.38), 0 4px 0 #090315;
+  }
+  50% {
+    box-shadow: 0 0 32px rgba(245, 139, 40, 0.78), 0 4px 0 #090315;
+  }
+}
+
+.animate-psx-blink {
+  animation: psx-blink 1s steps(1) infinite;
+}
+
+.animate-psx-float {
+  animation: psx-float-step 2s steps(6) infinite;
+}
+
+.animate-psx-pulse {
+  animation: psx-pulse-glow 1.8s ease-in-out infinite;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b0419;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #a855f7 0%, #6d28d9 55%, #f58b28 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .iuri-hero::before,
-  .iuri-hero::after {
+  .animate-psx-blink,
+  .animate-psx-float,
+  .animate-psx-pulse,
+  .psx-crt-beam,
+  .psx-crt-flicker {
     animation: none;
   }
 }
