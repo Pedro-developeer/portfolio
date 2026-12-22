@@ -36,19 +36,65 @@
   image-rendering: crisp-edges;
 }
 
-/* Optional subtle CRT overlay (OFF by default — enabled only via footer Retro toggle) */
+/* Refined Editorial CRT Monitor Overlay (tactile scanlines + subtle tube glass vignette without harsh flicker) */
 .psx-crt-scanlines {
-  background: repeating-linear-gradient(
-    0deg,
-    rgba(5, 7, 12, 0.34) 0px,
-    rgba(5, 7, 12, 0.34) 1px,
-    transparent 1px,
-    transparent 3px
-  );
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(2, 4, 10, 0.32) 0px,
+      rgba(2, 4, 10, 0.32) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 90, 120, 0.025) 0px,
+      rgba(255, 90, 120, 0.025) 1px,
+      rgba(90, 255, 175, 0.02) 1px,
+      rgba(90, 255, 175, 0.02) 2px,
+      rgba(110, 165, 255, 0.03) 2px,
+      rgba(110, 165, 255, 0.03) 3px
+    );
 }
 
 .psx-crt-tube-frame {
-  box-shadow: inset 0 0 90px rgba(2, 4, 10, 0.75);
+  box-shadow:
+    inset 0 0 110px rgba(2, 4, 10, 0.82),
+    inset 0 0 28px rgba(4, 7, 15, 0.72),
+    inset 0 0 0 4px rgba(10, 14, 26, 0.65);
+  background:
+    radial-gradient(
+      ellipse at 50% 50%,
+      transparent 58%,
+      rgba(4, 7, 15, 0.28) 82%,
+      rgba(2, 4, 10, 0.78) 100%
+    ),
+    radial-gradient(
+      ellipse at 18% 10%,
+      rgba(248, 250, 252, 0.05) 0%,
+      transparent 40%
+    );
+}
+
+@keyframes psx-crt-sweep {
+  0% {
+    transform: translateY(-16vh);
+  }
+  100% {
+    transform: translateY(112vh);
+  }
+}
+
+.psx-crt-beam {
+  height: 12vh;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(248, 250, 252, 0.035) 48%,
+    rgba(245, 158, 11, 0.03) 56%,
+    transparent 100%
+  );
+  animation: psx-crt-sweep 9s linear infinite;
 }
 
 @layer components {
@@ -200,7 +246,8 @@
   .animate-eq-1,
   .animate-eq-2,
   .animate-eq-3,
-  .animate-eq-4 {
+  .animate-eq-4,
+  .psx-crt-beam {
     animation: none;
   }
 }

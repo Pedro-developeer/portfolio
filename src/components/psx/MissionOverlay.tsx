@@ -17,6 +17,7 @@ import {
   Mail,
   MessageCircle,
   Sparkles,
+  Tv,
 } from 'lucide-react'
 import { useState } from 'react'
 import { siteConfig } from '@/config/site'
@@ -26,8 +27,10 @@ interface MissionOverlayProps {
   language: Language
   t: PortfolioTranslations
   tourActive: boolean
+  crtOn: boolean
   retroMode: boolean
   onToggleTour: () => void
+  onToggleCrt: () => void
   onToggleRetroMode: () => void
   onJumpToSector: (id: string) => void
   onOpenFullCv: () => void
@@ -43,8 +46,10 @@ export function MissionOverlay({
   language,
   t,
   tourActive,
+  crtOn,
   retroMode,
   onToggleTour,
+  onToggleCrt,
   onToggleRetroMode,
   onJumpToSector,
   onOpenFullCv,
@@ -553,18 +558,34 @@ export function MissionOverlay({
 
             <button
               type='button'
+              onClick={onToggleCrt}
+              className={`inline-flex items-center gap-1.5 transition ${
+                crtOn ? 'text-amber-400' : 'text-slate-500 hover:text-slate-300'
+              }`}
+              title={
+                isEn
+                  ? 'Toggle subtle CRT monitor effect'
+                  : 'Ativar/desativar efeito sutil de monitor CRT'
+              }
+            >
+              <Tv className='h-3 w-3' />
+              <span>{crtOn ? 'CRT: ON' : 'CRT: OFF'}</span>
+            </button>
+
+            <button
+              type='button'
               onClick={onToggleRetroMode}
               className={`inline-flex items-center gap-1.5 transition ${
                 retroMode ? 'text-amber-400' : 'text-slate-500 hover:text-slate-300'
               }`}
               title={
                 isEn
-                  ? 'Toggle optional PlayStation 1 retro filter'
-                  : 'Ativar/desativar filtro retrô PlayStation 1 (opcional)'
+                  ? 'Toggle optional PlayStation 1 240p resolution'
+                  : 'Ativar/desativar resolução retrô 240p PlayStation 1'
               }
             >
               <Sparkles className='h-3 w-3' />
-              <span>{retroMode ? 'Retro PS1: ON' : 'Retro PS1'}</span>
+              <span>{retroMode ? 'PSX 240p: ON' : 'PSX 240p'}</span>
             </button>
 
             <button

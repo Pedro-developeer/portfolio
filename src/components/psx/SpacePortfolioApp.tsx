@@ -30,7 +30,8 @@ export function SpacePortfolioApp() {
   const [memoryCardOpen, setMemoryCardOpen] = useState(false)
   const [speaking, setSpeaking] = useState(false)
   const [tourActive, setTourActive] = useState(false) // Strictly OFF by default!
-  const [retroMode, setRetroMode] = useState(false) // Crisp HD Editorial by default!
+  const [crtOn, setCrtOn] = useState(true) // Refined editorial CRT tube glass ON by default!
+  const [retroMode, setRetroMode] = useState(false) // Crisp HD 3D by default (240p PSX optional)!
   const [emoteSignal, setEmoteSignal] = useState<EmoteSignal>({ type: 'wave', seq: 0 })
 
   tourActiveRef.current = tourActive
@@ -197,10 +198,11 @@ export function SpacePortfolioApp() {
         className='fixed bottom-20 right-12 top-16 z-[5] hidden w-[36vw] cursor-pointer bg-transparent lg:block'
       />
 
-      {/* Optional Retro PS1 CRT Filter (OFF by default — enabled via discreet footer toggle) */}
-      {retroMode && (
+      {/* Refined Editorial CRT Monitor Filter (ON by default — toggleable in footer) */}
+      {crtOn && (
         <div aria-hidden='true' className='pointer-events-none fixed inset-0 z-20 overflow-hidden'>
-          <div className='psx-crt-scanlines absolute inset-0 opacity-65' />
+          <div className='psx-crt-scanlines absolute inset-0 opacity-80' />
+          <div className='psx-crt-beam absolute left-0 right-0' />
           <div className='psx-crt-tube-frame absolute inset-0' />
         </div>
       )}
@@ -232,8 +234,10 @@ export function SpacePortfolioApp() {
           language={language}
           t={translations}
           tourActive={tourActive}
+          crtOn={crtOn}
           retroMode={retroMode}
           onToggleTour={handleToggleTour}
+          onToggleCrt={() => setCrtOn((v) => !v)}
           onToggleRetroMode={() => setRetroMode((v) => !v)}
           onJumpToSector={scrollToSector}
           onOpenFullCv={() => setMemoryCardOpen(true)}
